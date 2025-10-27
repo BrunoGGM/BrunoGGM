@@ -32,9 +32,9 @@ My best friend Stackoverflow <img src="https://media.giphy.com/media/ZZg7XJ7Bs9i
 <code><img src="https://media.giphy.com/media/Sr8xDpMwVKOHUWDVRD/giphy.gif" width="40"> </code>
 <code><img src="https://media.giphy.com/media/IdyAQJVN2kVPNUrojM/giphy.gif" width="40"> </code>
 
-![brunoggm's Stats](https://github-readme-stats.vercel.app/api?username=brunoggm&theme=vue-dark&show_icons=true&hide_border=true&count_private=true) <br/>
-![brunoggm's Streak](https://github-readme-streak-stats.herokuapp.com/?user=brunoggm&theme=vue-dark&hide_border=true) <br/>
-![brunoggm's Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=brunoggm&theme=vue-dark&show_icons=true&hide_border=true&layout=compact) <br/>
+![Stats](https://github-readme-stats.vercel.app/api?username=brunoggm&theme=vue-dark&show_icons=true&hide_border=true&count_private=true&card_width=500) <br/>
+![Streak](https://github-readme-streak-stats.herokuapp.com/?user=brunoggm&theme=vue-dark&hide_border=true&card_width=500) <br/>
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=brunoggm&theme=vue-dark&show_icons=true&hide_border=true&layout=compact&card_width=500)
 
 ### A little more about me...  
 
