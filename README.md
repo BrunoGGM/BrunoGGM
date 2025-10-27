@@ -32,7 +32,9 @@ My best friend Stackoverflow <img src="https://media.giphy.com/media/ZZg7XJ7Bs9i
 <code><img src="https://media.giphy.com/media/Sr8xDpMwVKOHUWDVRD/giphy.gif" width="40"> </code>
 <code><img src="https://media.giphy.com/media/IdyAQJVN2kVPNUrojM/giphy.gif" width="40"> </code>
 
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=BrunoGGM&size_weight=0.5&count_weight=0.5&theme=dracula&langs_count=8&hide_border=true)
+![brunoggm's Stats](https://github-readme-stats.vercel.app/api?username=brunoggm&theme=vue-dark&show_icons=true&hide_border=true&count_private=true) <br/>
+![brunoggm's Streak](https://github-readme-streak-stats.herokuapp.com/?user=brunoggm&theme=vue-dark&hide_border=true) <br/>
+![brunoggm's Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=brunoggm&theme=vue-dark&show_icons=true&hide_border=true&layout=compact) <br/>
 
 ### A little more about me...  
 
