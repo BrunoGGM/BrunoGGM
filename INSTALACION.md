@@ -9,8 +9,8 @@ Si el perfil ya está publicado, empieza por **Editar el perfil**. Usa **Instala
 | Mi presentación y `profile.ts` | `README.md` |
 | El texto de `me.txt` | Los párrafos bajo la imagen `assets/windows/me.svg` en `README.md` |
 | El color o el título de una ventana | El SVG correspondiente en `assets/windows/`. Si cambias el título, actualiza también su texto alternativo en el README. |
-| El orden de las tecnologías | Las etiquetas `img` bajo `~/toolbox` en el README. Conserva un solo bloque para que los iconos se ajusten al ancho disponible. |
-| Un GIF o un icono animado | `assets/gif/`. Cada tecnología tiene su carpeta en `assets/gif/icons/`. Los SVG originales de Devicon están en `assets/icons/`. |
+| El orden de las tecnologías | Las etiquetas `img` bajo `~/toolbox` en el README. Cada categoría tiene su bloque. En pantallas estrechas, los iconos pueden repartirse en varias líneas. |
+| Un GIF o un icono animado | `assets/gif/`. Cada tecnología tiene su carpeta en `assets/gif/icons/`. Los SVG de origen están en `assets/icons/`. |
 | El destino de un botón | El atributo `href` del acceso en el README. Su imagen está en `assets/buttons/`. |
 
 ### Crear recursos y revisar cambios
@@ -45,4 +45,4 @@ Para usar la tarjeta local opcional, copia [el flujo de ejemplo](docs/stats.yml.
 
 - Iconos de Devicon. Consulta [su licencia](docs/DEVICON-LICENSE.txt). Las marcas pertenecen a sus titulares.
 - GIF del README original. Consulta [los enlaces de origen](docs/GIF.md).
-- Las insignias con letras y símbolos de las herramientas nuevas siguen el diseño de Bruno.OS.
+- Logotipos adicionales de [Iconify Logos](https://icon-sets.iconify.design/logos/) (Pinia), [Simple Icons](https://simpleicons.org/) (daisyUI, Inertia y GitHub) y [Lobe Icons](https://github.com/lobehub/lobe-icons) (Codex, Claude Code, LM Studio y MCP). El icono genérico de REST API es [Braces de Lucide](https://lucide.dev/icons/braces).
