@@ -5,7 +5,7 @@
 <td width="40%" valign="top">
 <img src="assets/windows/about.svg" width="100%" alt="about_me.gif">
 <p align="center"><img src="assets/gif/computer/dance.gif" width="185" alt="Dancing computer"></p>
-<p align="center"><strong>Bruno Gómez</strong><br>Mexico City 🇲🇽<br>Full-stack developer since 2018</p>
+<p align="center"><strong>Bruno Gómez</strong><br>Mexico City <img src="assets/flags/mx.svg" width="20" height="15" alt="Mexico"><br>Full-stack developer since 2018</p>
 <p align="center">I love building software. Somehow, after a whole day of coding, my idea of fun is still trying out a new piece of tech.</p>
 <p align="center"><a href="https://soybru.no/">soybru.no ↗</a></p>
 </td>
@@ -14,8 +14,6 @@
 
 ```ts
 const BRUNO = {
-  home: "Mexico City, MX",
-  codingSince: 2018,
   work: "Lirmi",
   builds: ["school apps", "Vue components"],
   speaks: ["Spanish", "English", "JS"],
@@ -47,6 +45,8 @@ const BRUNO = {
 <p>My favorite projects start with an empty repo. I helped build the messaging interface that schools use to stay in touch with families. I also work with our design team and maintain the Vue component library we share across products. I like both kinds of work: getting an idea off the ground and making it easier for the next person to build on it.</p>
 
 <p>After work, my GPU takes turns running games and local AI models. I’ve been building my own agent skills and MCP tools, and I’d love to get deeper into AI and the infrastructure behind it. Some nights, though, I just want to watch a movie. 🎮</p>
+
+<p>🎓 Bachelor’s degree in Computer Systems Engineering · UVEG · 2025</p>
 
 <table width="100%">
 <tr>

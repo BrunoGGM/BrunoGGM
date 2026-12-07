@@ -46,3 +46,4 @@ Para usar la tarjeta local opcional, copia [el flujo de ejemplo](docs/stats.yml.
 - Iconos de Devicon. Consulta [su licencia](docs/DEVICON-LICENSE.txt). Las marcas pertenecen a sus titulares.
 - GIF del README original. Consulta [los enlaces de origen](docs/GIF.md).
 - Logotipos adicionales de [Iconify Logos](https://icon-sets.iconify.design/logos/) (Pinia), [Simple Icons](https://simpleicons.org/) (daisyUI, Inertia y GitHub) y [Lobe Icons](https://github.com/lobehub/lobe-icons) (Codex, Claude Code, LM Studio y MCP). El icono genérico de REST API es [Braces de Lucide](https://lucide.dev/icons/braces).
+- Bandera de México de [flag-icons](https://github.com/lipis/flag-icons). Consulta [su licencia](docs/FLAG-ICONS-LICENSE.txt).
