@@ -12,9 +12,15 @@
 
 ```ts
 const BRUNO = {
+  home: "Mexico City, MX",
+  codingSince: 2018,
   work: "Lirmi",
   builds: ["school apps", "Vue components"],
   speaks: ["Spanish", "English", "JS"],
+  stack: ["Vue", "TypeScript", "Laravel"],
+  desktop: "Linux + WebStorm / Zed",
+  tinkering: ["Llama", "MCP", "agent skills"],
+  next: "AI and infrastructure",
   weekends: ["Steam", "movies", "local AI"],
   lostKeys: 0, // still undefeated
 }
@@ -96,8 +102,8 @@ const BRUNO = {
 <img src="assets/windows/dock.svg" width="100%" alt="BRUNO.OS    /    shortcuts">
 
 <p align="center">
-<a href="https://soybru.no/">🌐 Website</a> ·
-<a href="https://www.linkedin.com/in/brunoggm/">💼 LinkedIn</a> ·
-<a href="https://github.com/BrunoGGM?tab=repositories">📂 Repositories</a> ·
-<a href="https://github.com/BrunoGGM?tab=overview">📈 Activity</a>
+<a href="https://soybru.no/"><img src="assets/buttons/web.svg" width="158" alt="Website"></a>
+<a href="https://www.linkedin.com/in/brunoggm/"><img src="assets/buttons/linkedin.svg" width="158" alt="LinkedIn"></a>
+<a href="https://github.com/BrunoGGM?tab=repositories"><img src="assets/buttons/repos.svg" width="158" alt="Repositories"></a>
+<a href="https://github.com/BrunoGGM?tab=overview"><img src="assets/buttons/activity.svg" width="158" alt="Activity"></a>
 </p>
