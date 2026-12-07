@@ -5,7 +5,9 @@
 <td width="40%" valign="top">
 <img src="assets/windows/about.svg" width="100%" alt="about_me.gif">
 <p align="center"><img src="assets/gif/computer/dance.gif" width="185" alt="Dancing computer"></p>
-<p align="center"><strong>Bruno Gómez</strong><br>Full-stack dev since 2018<br>Mexico City 🇲🇽 · Linux<br><a href="https://soybru.no/">soybru.no ↗</a></p>
+<p align="center"><strong>Bruno Gómez</strong><br>Mexico City 🇲🇽<br>Full-stack developer since 2018</p>
+<p align="center">I love building software. Somehow, after a whole day of coding, my idea of fun is still trying out a new piece of tech.</p>
+<p align="center"><a href="https://soybru.no/">soybru.no ↗</a></p>
 </td>
 <td width="60%" valign="top">
 <img src="assets/windows/profile.svg" width="100%" alt="~/bruno/profile.ts">
@@ -17,8 +19,15 @@ const BRUNO = {
   work: "Lirmi",
   builds: ["school apps", "Vue components"],
   speaks: ["Spanish", "English", "JS"],
-  stack: ["Vue", "TypeScript", "Laravel"],
-  desktop: "Linux + WebStorm / Zed",
+  stack: {
+    ui: ["Vue", "TypeScript", "Pinia"],
+    web: ["Tailwind", "Inertia", "Vite"],
+    api: ["PHP", "Laravel", "REST"],
+    data: ["PostgreSQL", "Redis"],
+    infra: ["Docker", "RabbitMQ", "Azure"],
+  },
+  editor: "VS Code",
+  alsoUse: ["Zed", "WebStorm", "DataGrip"],
   tinkering: ["Llama", "MCP", "agent skills"],
   next: "AI and infrastructure",
   weekends: ["Steam", "movies", "local AI"],
@@ -82,8 +91,9 @@ const BRUNO = {
 
 <img src="assets/windows/now.svg" width="100%" alt="~/bruno/now.txt">
 
-<p>👋 ¡Qué onda! I build software for schools at <a href="https://www.lirmi.com/">Lirmi</a> with teammates across Latin America, including Chile and Argentina. I built the frontend for school messaging and now maintain our shared Vue component library alongside my product work.</p>
-<p>🎮 My RTX 5070 Ti splits its time between Steam and LM Studio. I run Llama locally, build my own agent skills and MCP tools, and would love to pursue a master’s in AI.</p>
+<p>👋 ¡Qué onda! I build software for schools at <a href="https://www.lirmi.com/">Lirmi</a> with teammates across Latin America, including Chile and Argentina. One of my favorite projects was building the messaging interface that teachers and families use to stay in touch.</p>
+<p>🧩 I like starting with an empty repo, but I also enjoy figuring out what several apps have in common. I work with our UI/UX team and maintain the shared Vue library that brings their designs into our products. I’ve also helped move entire apps from Vue 2 to Vue 3 and from separate REST frontends to Laravel with Inertia.</p>
+<p>🎮 My RTX 5070 Ti splits its time between Steam and LM Studio. I run Llama locally and build my own agent skills and MCP tools. I’m curious about the infrastructure behind AI and would love to pursue a master’s in it. When I finally close VS Code, I’m usually playing a game or watching a movie.</p>
 
 <img src="assets/windows/stats.svg" width="100%" alt="~/github/stats.monitor">
 
@@ -102,8 +112,8 @@ const BRUNO = {
 <img src="assets/windows/dock.svg" width="100%" alt="BRUNO.OS    /    shortcuts">
 
 <p align="center">
-<a href="https://soybru.no/"><img src="assets/buttons/web.svg" width="158" alt="Website"></a>
-<a href="https://www.linkedin.com/in/brunoggm/"><img src="assets/buttons/linkedin.svg" width="158" alt="LinkedIn"></a>
-<a href="https://github.com/BrunoGGM?tab=repositories"><img src="assets/buttons/repos.svg" width="158" alt="Repositories"></a>
-<a href="https://github.com/BrunoGGM?tab=overview"><img src="assets/buttons/activity.svg" width="158" alt="Activity"></a>
+<a href="https://soybru.no/"><img src="assets/buttons/web.svg" width="160" height="48" alt="Website"></a>
+<a href="https://www.linkedin.com/in/brunoggm/"><img src="assets/buttons/linkedin.svg" width="160" height="48" alt="LinkedIn"></a>
+<a href="https://github.com/BrunoGGM?tab=repositories"><img src="assets/buttons/repos.svg" width="160" height="48" alt="Repositories"></a>
+<a href="https://github.com/BrunoGGM?tab=overview"><img src="assets/buttons/activity.svg" width="160" height="48" alt="Activity"></a>
 </p>

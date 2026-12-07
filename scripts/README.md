@@ -35,3 +35,15 @@ Ejecuta `python3 scripts/preview.py` y abre preview/index.html. El script sobres
 ## stats.py · estadísticas opcionales
 
 El perfil utiliza servicios externos por defecto. Para generar una tarjeta local, define GH_TOKEN en tu entorno y ejecuta `python3 scripts/stats.py`. Nunca guardes el token en el repositorio. Consulta el calendario visible de BrunoGGM mediante GraphQL y sobrescribe assets/stats/activity.svg con el total y las rachas en UTC. No cambia el README. Para enlazar la tarjeta o programar su actualización consulta INSTALACION.md.
+
+## Cambiar el estilo de los accesos
+
+Todos los botones tienen un lienzo de 260 × 78. Muéstralos a 160 × 48 en el README. El estilo predeterminado `dock` usa fondo oscuro, icono de color y flecha. Con `classic` recuperas el fondo de color. El texto se ajusta hasta 20 caracteres, aunque conviene usar etiquetas cortas.
+
+```sh
+python3 scripts/ui.py button repos Repositories --icon folder --color "#ffcf62" --style dock --force
+python3 scripts/ui.py button web Website --icon web --style classic --force
+python3 scripts/preview.py
+```
+
+Si conservas el nombre del archivo, el enlace existente seguirá funcionando.
