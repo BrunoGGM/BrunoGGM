@@ -44,7 +44,7 @@ const BRUNO = {
 
 <img src="assets/windows/me.svg" width="100%" alt="~/bruno/me.txt">
 
-<p>¡Qué onda! I’m Bruno, a full-stack developer from Mexico City. I started out freelancing, built software for clinical labs, and now work with teammates across Latin America at <a href="https://www.lirmi.com/">Lirmi</a>.</p>
+<p>¡Qué onda! I’m Bruno, a full-stack developer from Mexico City. I started out freelancing, built software for clinical labs at @CARES, and now work with teammates across Latin America at <a href="https://www.lirmi.com/">Lirmi</a>.</p>
 
 <p>I build software that helps schools stay connected with their communities, get a clearer picture of what’s happening day to day, and follow up when students need support. That can mean making it easier for a school team to find the information they need or giving them a better way to keep track of what needs their attention. Some days I’m building something from scratch. Other days I’m working with designers to simplify a part of the product that school staff already use every day. I enjoy both parts of the job.</p>
 
