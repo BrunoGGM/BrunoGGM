@@ -9,7 +9,7 @@ Si el perfil ya está publicado, empieza por **Editar el perfil**. Usa **Instala
 | Mi presentación y `profile.ts` | `README.md` |
 | El texto de `me.txt` | Los párrafos bajo la imagen `assets/windows/me.svg` en `README.md` |
 | El color o el título de una ventana | El SVG correspondiente en `assets/windows/`. Si cambias el título, actualiza también su texto alternativo en el README. |
-| El orden de las tecnologías | Las etiquetas `img` bajo `~/toolbox` en el README. Hay dos bloques de siete iconos, sin títulos visibles. En pantallas estrechas, los iconos pueden repartirse en varias líneas. |
+| El orden de las tecnologías | Las etiquetas `img` bajo `~/toolbox` en el README. Hay tres bloques de siete, siete y cuatro iconos, sin títulos visibles. En pantallas estrechas, los iconos pueden repartirse en varias líneas. |
 | Un GIF o un icono animado | `assets/gif/`. Cada tecnología tiene su carpeta en `assets/gif/icons/`. Los SVG de origen están en `assets/icons/`. |
 | El destino de un botón | El atributo `href` del acceso en el README. Su imagen está en `assets/buttons/`. |
 

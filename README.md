@@ -23,9 +23,13 @@ const BRUNO = {
     api: ["PHP", "Laravel", "REST"],
     data: ["PostgreSQL", "Redis"],
     infra: ["Docker", "RabbitMQ", "Azure"],
+    scripting: ["Python"],
   },
-  editor: "VS Code",
-  alsoUse: ["Zed", "WebStorm", "DataGrip"],
+  devEnvironment: {
+    os: "Linux",
+    editors: ["VS Code", "Zed"],
+    database: "DataGrip",
+  },
   tinkering: ["Llama", "MCP", "agent skills"],
   next: "AI and infrastructure",
   weekends: ["Steam", "movies", "local AI"],
@@ -69,6 +73,12 @@ const BRUNO = {
 <img src="assets/gif/icons/codex/codex.gif" width="45" height="45" alt="Codex" title="Codex">
 <img src="assets/gif/icons/claude-code/claude-code.gif" width="45" height="45" alt="Claude Code" title="Claude Code">
 <img src="assets/gif/icons/lm-studio/lm-studio.gif" width="45" height="45" alt="LM Studio" title="LM Studio">
+</p>
+<p>
+<img src="assets/gif/icons/linux/linux.gif" width="45" height="45" alt="Linux" title="Linux">
+<img src="assets/gif/icons/azure/azure.gif" width="45" height="45" alt="Azure" title="Azure">
+<img src="assets/gif/icons/python/python.gif" width="45" height="45" alt="Python" title="Python">
+<img src="assets/gif/icons/mcp/mcp.gif" width="45" height="45" alt="MCP" title="MCP">
 </p>
 </td>
 <td width="40%" valign="top">
