@@ -1,30 +1,48 @@
-# Bruno.OS · instalación
+# Instalar y mantener Bruno.OS
 
-1. Descomprime el ZIP. Guarda una copia de tu README anterior.
-2. En el repositorio público BrunoGGM/BrunoGGM, coloca README.md y assets/ en la raíz. Evita crear otra carpeta BrunoGGM dentro del repositorio. Conserva la estructura y las mayúsculas.
-3. Revisa la pestaña Preview de GitHub y guarda los cambios. No hace falta instalar dependencias.
-4. El resto de las carpetas es opcional. Conserva los créditos y la licencia de Devicon.
+Si el perfil ya está publicado, empieza por **Editar el perfil**. Usa **Instalar desde el ZIP** si vas a montar Bruno.OS en un repositorio vacío o restaurarlo desde una copia.
 
-## Qué editar
+## Editar el perfil
 
-- README.md contiene los textos, enlaces, tamaños, columnas y el objeto TypeScript. Los símbolos de ventana son decorativos.
-- assets/gif/ contiene un directorio por animación. Reemplaza el archivo conservando el nombre o cambia la ruta en el README.
-- assets/gif/icons/ contiene las animaciones individuales. assets/icons/ conserva los SVG originales para volver a la versión estática. Para ello cambia la ruta del GIF en README.md por assets/icons/nombre.svg. Para mover un icono, mueve su etiqueta img.
-- assets/windows/ contiene las ocho barras. Cada SVG incluye su propio CSS. Cambia el texto, el color de fondo o la tipografía allí y actualiza el texto alternativo en README.md.
-- preview/index.html es una maqueta local responsive. Ábrela con internet para cargar las estadísticas. Su CSS vive en preview/desktop.css. GitHub aplica sus propios estilos al README, especialmente en tablas y pantallas pequeñas.
-- Después de editar, ejecuta `python3 scripts/preview.py` desde la raíz para actualizar la maqueta. Este conversor solo entiende el HTML y los bloques TypeScript de esta plantilla. Los cambios en los SVG se ven al recargar.
+| Quiero cambiar… | Dónde lo edito |
+| --- | --- |
+| Mi presentación y `profile.ts` | `README.md` |
+| El texto de `me.txt` | Los párrafos bajo la imagen `assets/windows/me.svg` en `README.md` |
+| El color o el título de una ventana | El SVG correspondiente en `assets/windows/`. Si cambias el título, actualiza también su texto alternativo en el README. |
+| El orden de las tecnologías | Las etiquetas `img` bajo `~/toolbox` en el README. Conserva un solo bloque para que los iconos se ajusten al ancho disponible. |
+| Un GIF o un icono animado | `assets/gif/`. Cada tecnología tiene su carpeta en `assets/gif/icons/`. Los SVG originales de Devicon están en `assets/icons/`. |
+| El destino de un botón | El atributo `href` del acceso en el README. Su imagen está en `assets/buttons/`. |
+
+### Crear recursos y revisar cambios
+
+Desde la raíz del repositorio, puedes generar una barra, un botón o un icono:
+
+```sh
+python3 scripts/ui.py window lab "~/bruno/lab.txt" --color "#ff82c1"
+python3 scripts/ui.py button blog Blog --icon web
+python3 scripts/icon.py mi-logo.png mi-herramienta --position 22
+python3 scripts/preview.py
+```
+
+Para el tercer comando necesitas un PNG transparente y [Pillow](https://pypi.org/project/Pillow/). Pega la etiqueta que imprime el generador en la sección correspondiente del README. Los comandos y sus opciones están en [la guía de scripts](scripts/README.md).
+
+Abre `preview/index.html` para revisar la maqueta local. Regenera ese archivo después de editar el README. Antes de guardar, comprueba también la pestaña **Preview** de GitHub y el ancho en móvil. La maqueta usa su propia hoja CSS y GitHub aplica sus estilos al perfil.
+
+## Instalar desde el ZIP
+
+1. Descomprime el ZIP y conserva una copia del README anterior.
+2. Copia `README.md` y `assets/` en la raíz de tu repositorio público `BrunoGGM/BrunoGGM`. Conserva las rutas y las mayúsculas.
+3. Copia `scripts/`, `preview/` y `docs/` si quieres usar los generadores, la maqueta o la configuración opcional. Conserva la documentación de créditos y licencia.
+4. Revisa que las imágenes carguen en **Preview** y guarda los cambios en la rama principal.
 
 ## Estadísticas
 
-El README usa las direcciones de tu perfil anterior, con otros colores. La racha está visible. Las otras dos tarjetas se despliegan. Los proveedores pueden fallar, limitar solicitudes o mostrar datos en caché. El acceso Activity abre GitHub directamente. No hay números congelados ni automatizaciones activas.
+La racha visible y las tarjetas desplegables leen datos de servicios externos. Si una tarjeta falla, el botón **Activity** abre el historial de contribuciones en GitHub.
 
-### Alternativa para la racha
-
-Si prefieres un SVG propio, incluye scripts/stats.py y copia docs/stats.yml.example a .github/workflows/stats.yml. Crea assets/stats/ si no existe. Habilita Actions y permite escritura del token en contents. Ejecuta Bruno OS stats desde Actions. Tras comprobar que aparece assets/stats/activity.svg, sustituye únicamente el src de la imagen de streak-stats en README.md por assets/stats/activity.svg.
-
-El flujo opcional consulta el calendario visible de GitHub mediante GraphQL y guarda el SVG con un commit cuando cambia. Se ejecuta cada día a las 22:17 UTC y manualmente. Una rama protegida puede impedir el push. La racha cuenta días consecutivos hasta hoy UTC, por lo que puede diferir del proveedor externo. No necesita credenciales personales. No actives el flujo si no deseas commits automáticos.
+Para usar la tarjeta local opcional, copia [el flujo de ejemplo](docs/stats.yml.example) a `.github/workflows/stats.yml` y conserva `scripts/stats.py`. Con Actions habilitado y permiso de escritura en `contents`, ejecuta **Bruno OS stats**. Cuando aparezca `assets/stats/activity.svg`, cambia el `src` de la tarjeta de racha en el README a esa ruta. El flujo se ejecuta diariamente a las 22:17 UTC y crea un commit si cambian las cifras. También se puede ejecutar manualmente. La racha se calcula hasta el día actual en UTC.
 
 ## Créditos
 
-- Iconos de Devicon, https://github.com/devicons/devicon. Licencia en docs/DEVICON-LICENSE.txt. Las marcas pertenecen a sus titulares.
-- GIF recuperados del README original. Los derechos corresponden a sus autores. Orígenes en docs/GIF.md.
+- Iconos de Devicon. Consulta [su licencia](docs/DEVICON-LICENSE.txt). Las marcas pertenecen a sus titulares.
+- GIF del README original. Consulta [los enlaces de origen](docs/GIF.md).
+- Las insignias con letras y símbolos de las herramientas nuevas siguen el diseño de Bruno.OS.
