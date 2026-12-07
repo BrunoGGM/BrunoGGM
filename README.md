@@ -1,49 +1,103 @@
-<h2> Hello, I'm Bruno Gómez! <img src="https://media.giphy.com/media/3owyplYLWlGFQk9mF2/giphy.gif" width="70"></h2>
+<img src="assets/windows/menu.svg" width="100%" alt="BRUNO.OS   v1.3    /    BrunoGGM     ·     MX">
 
-<img  style="float: right;" align='right' src="https://media.giphy.com/media/Vf3ZKdillTMOOaOho0/giphy.gif" width="230">
+<table width="100%">
+<tr>
+<td width="40%" valign="top">
+<img src="assets/windows/about.svg" width="100%" alt="about_me.gif">
+<p align="center"><img src="assets/gif/computer/dance.gif" width="185" alt="Dancing computer"></p>
+<p align="center"><strong>Bruno Gómez</strong><br>Full-stack dev since 2018<br>Mexico City 🇲🇽 · Linux<br><a href="https://soybru.no/">soybru.no ↗</a></p>
+</td>
+<td width="60%" valign="top">
+<img src="assets/windows/profile.svg" width="100%" alt="~/bruno/profile.ts">
 
-<p><em>Tech Lover <img src="https://media.giphy.com/media/nERMP8fuaZqvM6i94v/giphy.gif" width="40">
-</br>
-My best friend Stackoverflow <img src="https://media.giphy.com/media/ZZg7XJ7Bs9ipwU2KLc/giphy.gif" width="40"> 
-</em></p>
-
-[![GitHub BrunoGGM](https://img.shields.io/github/followers/BrunoGGM?label=follow&style=social)](https://github.com/BrunoGGM)
-[![Linkedin BrunoGGM](https://img.shields.io/badge/LinkedIn-blue?style=flat&logo=linkedin&labelColor=blue)](https://www.linkedin.com/in/brunoggm/)
-
-### I participated:
-[Ciclo especializado IV](https://github.com/innovaccion-virtual) & [Launch X](https://github.com/LaunchX-InnovaccionVirtual) by [@microsoft](https://github.com/microsoft)
-
-
-### Languages and Tools:
-
-
-<code><img src="https://media.giphy.com/media/JqDcpPX8vWahUny0pE/giphy.gif" width="40"> </code>
-<code><img src="https://media.giphy.com/media/ln7z2eWriiQAllfVcn/giphy.gif" width="40"> </code>
-<code><img src="https://media.giphy.com/media/LMt9638dO8dftAjtco/giphy.gif" width="40"> </code>
-<code><img src="https://media.giphy.com/media/XAxylRMCdpbEWUAvr8/giphy.gif" width="40"> </code>
-<code><img src="https://media.giphy.com/media/fsEaZldNC8A1PJ3mwp/giphy.gif" width="40"> </code>
-
-<code><img src="https://media.giphy.com/media/VgGthkhUvGgOit7Y9i/giphy.gif" width="40"> </code>
-<code><img src="https://media.giphy.com/media/kHlrPbN9zaoOo7KXDo/giphy.gif" width="40"> </code>
-<code><img src="https://media.giphy.com/media/kdFc8fubgS31b8DsVu/giphy.gif" width="40"> </code>
-<code><img src="https://nuxtjs.org/design-kit/colored-white-text.png" width="100"> </code>
-
-<code><img src="https://media.giphy.com/media/KzJkzjggfGN5Py6nkT/giphy.gif" width="40"> </code>
-<code><img src="https://media.giphy.com/media/Sr8xDpMwVKOHUWDVRD/giphy.gif" width="40"> </code>
-<code><img src="https://media.giphy.com/media/IdyAQJVN2kVPNUrojM/giphy.gif" width="40"> </code>
-
-![Stats](https://github-readme-stats.vercel.app/api?username=brunoggm&theme=vue-dark&show_icons=true&hide_border=true&count_private=true&card_width=500) <br/>
-![Streak](https://github-readme-streak-stats.herokuapp.com/?user=brunoggm&theme=vue-dark&hide_border=true&card_width=500) <br/>
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=brunoggm&theme=vue-dark&show_icons=true&hide_border=true&layout=compact&card_width=500)
-
-### A little more about me...  
-
-```javascript
+```ts
 const BRUNO = {
-  code: ['PHP', 'Javascript', 'HTML', 'CSS', 'Python', 'SQL'],
-  tools: ['Vue': [ 'VueX', 'Vue Router'], 'bootstrap' 'Laravel', 'Node', 'Azure'],
-  workplace: 'lirmi.com',
-  position: 'Fullstack developer',
-  description: 'Lirmi is the main Edtech K12 in Latin America. We help schools transform into super schools: Powered by software, data, intelligence, gamification, learning science and interactive content.'
+  work: "Lirmi",
+  builds: ["school apps", "Vue components"],
+  speaks: ["Spanish", "English", "JS"],
+  weekends: ["Steam", "movies", "local AI"],
+  lostKeys: 0, // still undefeated
 }
 ```
+
+<p><img src="assets/gif/heart/code.gif" width="39" alt="Code heart"> Stack Overflow is still my best friend. My local LLM is catching up.</p>
+</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
+<td width="60%" valign="top">
+<img src="assets/windows/tools.svg" width="100%" alt="~/toolbox">
+<p>
+<img src="assets/gif/icons/vuejs/vuejs.gif" width="54" height="54" alt="vuejs" title="vuejs"> 
+<img src="assets/gif/icons/nuxtjs/nuxtjs.gif" width="54" height="54" alt="nuxtjs" title="nuxtjs"> 
+<img src="assets/gif/icons/typescript/typescript.gif" width="54" height="54" alt="typescript" title="typescript"> 
+<img src="assets/gif/icons/javascript/javascript.gif" width="54" height="54" alt="javascript" title="javascript"> 
+<img src="assets/gif/icons/tailwindcss/tailwindcss.gif" width="54" height="54" alt="tailwindcss" title="tailwindcss"> 
+<img src="assets/gif/icons/vitejs/vitejs.gif" width="54" height="54" alt="vitejs" title="vitejs"> 
+</p>
+<p>
+<img src="assets/gif/icons/php/php.gif" width="54" height="54" alt="php" title="php"> 
+<img src="assets/gif/icons/laravel/laravel.gif" width="54" height="54" alt="laravel" title="laravel"> 
+<img src="assets/gif/icons/python/python.gif" width="54" height="54" alt="python" title="python"> 
+<img src="assets/gif/icons/postgresql/postgresql.gif" width="54" height="54" alt="postgresql" title="postgresql"> 
+<img src="assets/gif/icons/redis/redis.gif" width="54" height="54" alt="redis" title="redis"> 
+<img src="assets/gif/icons/rabbitmq/rabbitmq.gif" width="54" height="54" alt="rabbitmq" title="rabbitmq"> 
+</p>
+<p>
+<img src="assets/gif/icons/docker/docker.gif" width="54" height="54" alt="docker" title="docker"> 
+<img src="assets/gif/icons/azure/azure.gif" width="54" height="54" alt="azure" title="azure"> 
+<img src="assets/gif/icons/linux/linux.gif" width="54" height="54" alt="linux" title="linux"> 
+<img src="assets/gif/icons/git/git.gif" width="54" height="54" alt="git" title="git"> 
+<img src="assets/gif/icons/gitlab/gitlab.gif" width="54" height="54" alt="gitlab" title="gitlab"> 
+<img src="assets/gif/icons/mongodb/mongodb.gif" width="54" height="54" alt="mongodb" title="mongodb"> 
+</p>
+<p>
+<img src="assets/gif/icons/webstorm/webstorm.gif" width="54" height="54" alt="webstorm" title="webstorm"> 
+<img src="assets/gif/icons/datagrip/datagrip.gif" width="54" height="54" alt="datagrip" title="datagrip"> 
+<img src="assets/gif/icons/vscode/vscode.gif" width="54" height="54" alt="vscode" title="vscode"> 
+<img src="assets/gif/icons/html5/html5.gif" width="54" height="54" alt="html5" title="html5"> 
+<img src="assets/gif/icons/css3/css3.gif" width="54" height="54" alt="css3" title="css3"> 
+</p>
+<p>Also in the mix · Pinia, Inertia, Chart.js and Zed.</p>
+</td>
+<td width="40%" valign="top">
+<img src="assets/windows/log.svg" width="100%" alt="open_source.log">
+<p><code>$ git log --oneline</code></p>
+<p>I added Spanish support to Graphite for Steam. I also fixed German language detection.</p>
+<p><a href="https://github.com/sluhtie/graphite-steam/pull/10">✓ Merged · PR #10</a></p>
+<img align="right" src="assets/gif/skeleton/wave.gif" width="74" alt="Waving skeleton">
+<p><code>$ next</code></p>
+<p>More experiments with AI and infrastructure.</p>
+</td>
+</tr>
+</table>
+
+<img src="assets/windows/now.svg" width="100%" alt="~/bruno/now.txt">
+
+<p>👋 ¡Qué onda! I build software for schools at <a href="https://www.lirmi.com/">Lirmi</a> with teammates across Latin America, including Chile and Argentina. I built the frontend for school messaging and now maintain our shared Vue component library alongside my product work.</p>
+<p>🎮 My RTX 5070 Ti splits its time between Steam and LM Studio. I run Llama locally, build my own agent skills and MCP tools, and would love to pursue a master’s in AI.</p>
+
+<img src="assets/windows/stats.svg" width="100%" alt="~/github/stats.monitor">
+
+<p align="center">
+<a href="https://github.com/BrunoGGM?tab=overview"><img src="https://streak-stats.demolab.com/?user=BrunoGGM&amp;hide_border=true&amp;background=101923&amp;ring=62D7C1&amp;fire=FF82C1&amp;currStreakNum=FF82C1&amp;sideNums=FFCF62&amp;currStreakLabel=62D7C1&amp;sideLabels=EDF6FF&amp;dates=ABC6D8&amp;stroke=446670" width="620" alt="BrunoGGM · Open contribution history"></a>
+</p>
+
+<details>
+<summary>📊 More stats · public repositories</summary>
+<p align="center">
+<img src="https://github-stats-extended.vercel.app/api?username=BrunoGGM&amp;show_icons=true&amp;hide_border=true&amp;bg_color=101923&amp;title_color=62D7C1&amp;text_color=EDF6FF&amp;icon_color=FF82C1" width="435" alt="GitHub activity">
+<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=BrunoGGM&amp;layout=compact&amp;hide_border=true&amp;bg_color=101923&amp;title_color=FFCF62&amp;text_color=EDF6FF" width="350" alt="Languages in public repositories">
+</p>
+</details>
+
+<img src="assets/windows/dock.svg" width="100%" alt="BRUNO.OS    /    shortcuts">
+
+<p align="center">
+<a href="https://soybru.no/">🌐 Website</a> ·
+<a href="https://www.linkedin.com/in/brunoggm/">💼 LinkedIn</a> ·
+<a href="https://github.com/BrunoGGM?tab=repositories">📂 Repositories</a> ·
+<a href="https://github.com/BrunoGGM?tab=overview">📈 Activity</a>
+</p>

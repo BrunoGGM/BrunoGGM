@@ -1,0 +1,3 @@
+- computer/dance.gif https://media.giphy.com/media/Vf3ZKdillTMOOaOho0/giphy.gif
+- skeleton/wave.gif https://media.giphy.com/media/3owyplYLWlGFQk9mF2/giphy.gif
+- heart/code.gif https://media.giphy.com/media/nERMP8fuaZqvM6i94v/giphy.gif
