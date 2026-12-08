@@ -1,130 +1,130 @@
 {
   "assets/gif/icons/azure/azure.gif": {
-    "input": "27c921f1420f164b1925e3add11401da55b840885cafa4cbf4998447c915c03e",
-    "output": "8991a8bd58cfa9dfecfebadc1506cccdab52838f0f6bb54c0627444d709cab93"
+    "input": "35cc30ce33955389eac7c511882f4dcababaf74cfaa5d2ae815ddfbdda286e5b",
+    "output": "fccbfde9abdd8afd8b3c30d952b8effc0cf5e73d9aba05c5774e857c01b022e7"
   },
   "assets/gif/icons/claude-code/claude-code.gif": {
-    "input": "cfc47533444b004be0520fc4a493a9d82b8a7b4426f7fe1b414f81e39a6d422d",
-    "output": "98ae50655ca158ed7bd48a4e641bbb105a9de602ca8413cbc34f9c7aeaf4ee22"
+    "input": "d5b8e16dfa9f63637b64925c891c405a9dfa191f73a5427a908300b075020e4e",
+    "output": "3bfb3e777702ba07a45f92eaf07dcddaa1431d441df7e4a33ae54b5cd675d23d"
   },
   "assets/gif/icons/codex/codex.gif": {
-    "input": "7dc729c34a608b1341ac9f6f82c9f6bbf907586c05d162a5dff1b4b8a07b158b",
-    "output": "fbdad5043cf610bd99fdfc9e0a801dc543ef44d7988e19bbfba11274910d7427"
+    "input": "87405f43db4cf73929bbd738ffc41c7b9dda82644be11d2ae6c43d4416930009",
+    "output": "133d1750b5deb0c88e4f894cab6ead163cb8f2b41102cece0bb064465f513018"
   },
   "assets/gif/icons/css3/css3.gif": {
-    "input": "e33d0aea38609b2f73ae93185d77abfe2ddad4006100282e22d568644c540980",
-    "output": "e2f55f3b3e66f3f5c4e48772e7b3301dc6edb51bd2dcf31a636c5e704839f9f0"
+    "input": "b76f59fc6db1024ff968bb22bff9375239999de88c986f38f92cfc669e4bd836",
+    "output": "d824dfbcf8f2e92934620c7f38b24062b6f7bb3055f0442ddbe811cfdb908f18"
   },
   "assets/gif/icons/daisyui/daisyui.gif": {
-    "input": "e2f36c47887b011936d0b31d69d99a6bb2bc29828e7c0b3efac9fcdcd72e8188",
-    "output": "6e675148729f5675f1975f4edb860bec59ed88944e7e03ab48e24dc7c8c7fd56"
+    "input": "6efdd58c1dc4dd15b7ac0384bc8b059d5b8c075b4e432d100b19f08760cfbdad",
+    "output": "aca66bb48ba2ce162019a5ab10866f54cfc22d2a8135b99efbae4abf3d231c0a"
   },
   "assets/gif/icons/datagrip/datagrip.gif": {
-    "input": "036584ecbedb1807ee1f15fe3b43a9c85dd86a01a10d62b406932469dcc04e5e",
-    "output": "5221908777bb55c2cd946b524866094632f37180e29725ac8d3e04bbfb07b363"
+    "input": "19136f6c6deee6676a6c1e6250b60136bf923f680f9f618f898d7cf4d51d8b4e",
+    "output": "2d09e3364baed0699e9620f83b9f629e785fb034d16d6755069686c85ef15057"
   },
   "assets/gif/icons/docker/docker.gif": {
-    "input": "4d7ec631aacb3fa8c8a7200a1086a300ca9e6a8225d48221388d5423436a0065",
-    "output": "6e4c193e929a61f2fe13a723304aff8341087479b05fc9ad3af90ae3af376fe6"
+    "input": "d9917023f04df5bd8fda18c38a28c1965b7872c7b2c4a79e58d8f873d3a7198e",
+    "output": "5d3b2cb356c815292f9da82afecd5a26c1174303566eaf40244055dec39684d7"
   },
   "assets/gif/icons/git/git.gif": {
-    "input": "649d3404818b76889b6957d02024755602d431166109c07c361b20d02f9ac272",
-    "output": "82683fb75e987c6f1bd89a9436d3f95662f6178e9161ec76c8c6de76cb488dff"
+    "input": "3d5f6d05250f4632a6576c1dc1d3ab2194ffb3cfd2244ff1fa62f798ae244336",
+    "output": "56b84a0ce89536af6daefc56fb412b06dd82bd43182c38709b3c4356c2baab5f"
   },
   "assets/gif/icons/github/github.gif": {
-    "input": "89f95fb0eecf654345dc4fe960a22e0e6bb8322ec1e79d5c5b6c566e2063fb1a",
-    "output": "8478e7fcec77acc856400683cd6caba4f2b5d7c2e5d9c4ee3125e9b574533fdb"
+    "input": "2638809547531c924ecdff8fe7b28ea62fc5f92a5e046dca632c6241f59985cf",
+    "output": "34bcad4cb6b6b785e840adf40971c9f5f7e974023fc48627f8a8058b3720a7cc"
   },
   "assets/gif/icons/gitlab/gitlab.gif": {
-    "input": "f52a8a3b27e980207eac6d4c4740f31ccb52f495abd5685e3d1f0ee1e19b9e11",
-    "output": "5797d98476aead6be96673f81c2c5a0ad3376272fac913eed80ffc43c3d0df11"
+    "input": "6fb5b0dbedf3be90ee25ac0f6a3f27a81e1c74e9ecdb105a4236b698f8ad9fba",
+    "output": "45f2ee366a7fdca00c035b5c6b06cd2fe4640e76bb7ab68c2c5a5bb2c52ae984"
   },
   "assets/gif/icons/html5/html5.gif": {
-    "input": "cf5035974f90b6482fd015679577aa396ef89d42cdd188a138272f2a06273de6",
-    "output": "2005aee5bb33d8b0683d380d782af321305647308807fde164ff517c62120ace"
+    "input": "057e6c19d3fc4a4242fcb4627bccfdaa7200a1271ab3912a6100d20dd0ddd80d",
+    "output": "26a59112a82a9b573b4c61473e19425d19571fe15f7a5c68e5c554abd22b04c3"
   },
   "assets/gif/icons/inertia/inertia.gif": {
-    "input": "762bc5cd2b28500b1f6bfc8f7f682d8d2cb1bdc029bdf6a4c39bdf5e82acb342",
-    "output": "72cc66989cf65fce0eabc91c8cb275b007b9c8adccadadcbf5ec9ece2678bd5d"
+    "input": "71d62b1b2db2345ff7ff2b0161e041594a2c42c4558833287c42eeafd11f6627",
+    "output": "91fae4e45468f347e9f27c16cf94b4a6bc49f1c5341ce2d754eacaee06e8eeb1"
   },
   "assets/gif/icons/javascript/javascript.gif": {
-    "input": "01b21d6c2a40bb15b891d6c92d4032df3a1f2cbddbdc66afa8d01475457d2504",
-    "output": "c27ef2e3f912a6d14502035529e2edd60f449f6ce6440aaee8654dc16fdf1433"
+    "input": "957c30067d8dbdcfc9cf584fe6b2b429c3e27a1b1dc831271f88320ba52f4ed3",
+    "output": "fc758f60604457896f4ba88f652e1433a1dedcbc907fef4a0484a1c1835b2914"
   },
   "assets/gif/icons/laravel/laravel.gif": {
-    "input": "34de3fb25f2a5903c345788a2e7a4a4ac462837bb7c64710ac97985a7cc9c2ca",
-    "output": "ed2d83048b53e17613a2599e7ecf9eb0d6ad6bb02bcccc916803ca2177be9198"
+    "input": "492e22005024c61e989eb4189a56a990fcc2869afef46e8054acecbb0e741552",
+    "output": "b90279202273781c89d9b5b8eddfe91984c325967cbcbce9101d069339a19c74"
   },
   "assets/gif/icons/linux/linux.gif": {
-    "input": "9bd5f73714786ed7997a45b21bf7e7fa1d09bf23991fa2fac5dd8f0a62b7a668",
-    "output": "a942375ed19459bdd59ae2bfff51779087347b8eec9ef7dd4188150f0170a2de"
+    "input": "2870c192b8219f53ac6c5d8c57f6bdacac7c939b9886be120ba5ba93df0bd82a",
+    "output": "90cbc16afdf36ecc209d16fb00afb6c2660e95d62c09c0a9c64a4d2ea58b32c7"
   },
   "assets/gif/icons/lm-studio/lm-studio.gif": {
-    "input": "8d374ad920d14acd811e5e73057573f2b618756feb3f7be23a97309d826bf91f",
-    "output": "c8f177f67b7d7a3f1e6294be69e72c27fc48c2a2a190b776dc7f1fbe8287aa44"
+    "input": "1991cce826a073f559ddf06d4aa8e567fad908c5b6efcc24fd5874dd99233222",
+    "output": "6b83b5573c5f720e9b8ba39a472626fe934e7fd527dd66b8d0309454f79febdf"
   },
   "assets/gif/icons/mcp/mcp.gif": {
-    "input": "c52ea170b3b60b55088e686599558f2a1ef62da00836c46ebe05f93597307980",
-    "output": "3e0a321a00bbbe09925737ba51682cf5d38ccc6afe3678ca9c606eacde557b88"
+    "input": "66524240dfed57fc9179e424d90adfcf106a2db205e4f8dbd0669a8977da9ff7",
+    "output": "40f19aca1c87f359a708e4c6cee033c0bb50cd03f8c86769c42518bf9f06f3c4"
   },
   "assets/gif/icons/mongodb/mongodb.gif": {
-    "input": "c90ffb08886803c73c92261ddcc3e284c36fa9a9a21583efa41d1397e11525ca",
-    "output": "a546a95574099cf46097112701b13f7f533ddd2e644c67b1100682fd2162b3ee"
+    "input": "0d198e21a8a30125927b24b2b26266bc570e90cc47d958d3fed29e74776eee74",
+    "output": "0c62a20074574d29c1f5e43e936f46a8e831af4a918d148bf396767b13293c52"
   },
   "assets/gif/icons/nuxtjs/nuxtjs.gif": {
-    "input": "c5ef708d8643da4fecc1488d9cee4db0c26a82b6620b11494ef5758a6561f4cf",
-    "output": "d9413bbf537b11d3d22cad131a5a5b6d385f4107e6f0d966863026b241c9bdca"
+    "input": "61dec64bd669d8abcf9c91ed983c3763c72f13603a82dba1a83b021889956839",
+    "output": "3b60d51cb08a006508c86779ed5e6b0e6981aea2df5834c40c795edb2708511f"
   },
   "assets/gif/icons/php/php.gif": {
-    "input": "a70c28c6a9c850777c02180e89faa3162b8ba56a1c847701a0fde65aa4831448",
-    "output": "aaab41a2b211e55e7e02031f6a9b30c436cd8ef8e2f30bdd978416c0a22e1f39"
+    "input": "5a2a9ad26975f2fcc1fe8b9694e635e56e6776bca7e2a5ca9fc59b81f9300812",
+    "output": "d4a34cc01d58eef9e93749e9c0dc9e10ecf10a7fb9bf877fe888fe6c9ec0ba94"
   },
   "assets/gif/icons/pinia/pinia.gif": {
-    "input": "d188fa060313dcdcf2b8e12488d498c5f7af49f769c2ee582446e4a06755693c",
-    "output": "c507dda68fa13e14ef790e32ace33fa10838099af8a00c76371fb97aa9988882"
+    "input": "6287bfa3317a7e3c71b6fb100461403b790408a8447b3f05aa07315103dadb1e",
+    "output": "2fce31d8a452e094823d34d32eb67928a3395408ee01b377d77b656d384a26bd"
   },
   "assets/gif/icons/postgresql/postgresql.gif": {
-    "input": "b860210fa5b93fae463a35dee98de3a7d0eca09faec12aa1d1c05eb91188f3fe",
-    "output": "8966dfb2bcc7a6f7400dd6249f9957180b55d76c935f97a3648a03d0f30fd8ec"
+    "input": "f3538f86ca363ddee91d92a6554f2b057c1f43221fed4041db912d7dbf1836a3",
+    "output": "1e1a998d56b85cc6a3816927e471ae1448839c7dee637ec30447b19126b2e14e"
   },
   "assets/gif/icons/python/python.gif": {
-    "input": "43af82aadd2ecb4e58140105b6a920aa242e28da533a98b88915eee16c4db9ae",
-    "output": "d342a818c40d03d02b3ab15da21fdbba38cea2d8f68193464f11befaf553bf9d"
+    "input": "8e5de3e7db3e5a9033435b5dc6134ab01a22679ed60a8e43cac48d0e4b56a7f2",
+    "output": "d8e49287d893050a40154b3ba22f34b617cfe803d16b20a65a5c7141bea0ec9c"
   },
   "assets/gif/icons/rabbitmq/rabbitmq.gif": {
-    "input": "8eb20044e9ab0325c83f3272810b5ca21917eed87079d164df1857dfe87fc2fc",
-    "output": "78d7896f22547312b465cdf1c093331ca8b0a146b014d7500e1e75db0987fcef"
+    "input": "742a198f7f707282bc7291fd531e8567c6370a455032fffcc2db6196b6327367",
+    "output": "301fca39c92e4abaf30cdb85440c50f7995b3481a50455a41754f9e538c2c6a8"
   },
   "assets/gif/icons/redis/redis.gif": {
-    "input": "03ba8887f1cebdde611728f79bb52ee2260ded8577281ee9e37e7cada4e91ae4",
-    "output": "dbb1860b2d0882922aacb3b2ecae0bb121fdb0b1cd4ef9c8156e178a01642c76"
+    "input": "7a65466385e84b7317158067e38a397f40663a30f33b0e572a8751a240f4fcf4",
+    "output": "c4b708e0ef3cde2497450d6a4082f4cb66c4fa10dc08729bd4edf7c87e1143b3"
   },
   "assets/gif/icons/rest-api/rest-api.gif": {
-    "input": "36fe9d3e7653cda915abb515d89d8cd075ef3e3b9a56835d48c0be18fa1d7446",
-    "output": "01e307d9ba4f38e45419c6e7f9e9d583770bdc022005ccf534595d709ec649b6"
+    "input": "67a815da591fdb1485b5eb1478a3eab636560cd088d9b62a23666a5e4ad94f8f",
+    "output": "ef1e5ceea2cbf100e33230ed0be411b33c962e721df2731fc0d30596ba941124"
   },
   "assets/gif/icons/tailwindcss/tailwindcss.gif": {
-    "input": "74370114d41a1c8d4637fe141d5d2edc6abf7fac9828165e21226777985d4beb",
-    "output": "201eae61ccc47c1a69f3c78e4f1b629fbc774d090906c1302689a45298c1dc8e"
+    "input": "799840c75804f50711f67ab7a2a69e2c9252f45b1fff84179d1c89c2327fa44b",
+    "output": "84c0a2a325e74ce71e2277dc21e2ae51196cb2b6ac6254c01aeacb86a0a16e52"
   },
   "assets/gif/icons/typescript/typescript.gif": {
-    "input": "badb00f6880cb04ccfc756a5d7ee4641f4ebc5efc1ddcff81eada9db7275c8e2",
-    "output": "24843b081407d98cae126176abbb9703ea0c5e42d72a235bdcda27c3a63f2cca"
+    "input": "38aa05522647edf2e81e74999d9583bf8745bae0dd8b6f2ff650a2e4ac93bb05",
+    "output": "284bc78f4136801bd7c13a7d992af6ea3ae502c26cdb10d92f8242cd8f1e7b7f"
   },
   "assets/gif/icons/vitejs/vitejs.gif": {
-    "input": "85f7090b0af98a16137a576072706e04fd2e766577676e8e3673a94b5463a1c1",
-    "output": "094240e3799621e4b52bde273bfba2d15942d3da8880927452ad31a94ce57116"
+    "input": "d5902e9da63d64b89981fc54ff0b3543daafb9b828f65209311876e559eb9a09",
+    "output": "e75301a4de931359c69c83ad96906d13db2c0816d5093ffd1b1f751f54bd4a87"
   },
   "assets/gif/icons/vscode/vscode.gif": {
-    "input": "01f8f6bac10f20ebb230b9bd636d1dc17a75affab7b6a81d1bcf6bc691863c48",
-    "output": "d3ccc2f34ebbeb856f31b925c8a4948a355b6243ac7beb57e45730e573b222c9"
+    "input": "e837ef8e80649c761274c139bf634949ac21dafc2d5b2f4385296470bc51856c",
+    "output": "a21cc30f57b7f763e43a568ba241b9cb103548c57343f0f0cec17d766ae32d2c"
   },
   "assets/gif/icons/vuejs/vuejs.gif": {
-    "input": "699887e2fc1f05a299db01d4f45dd2e5f5795a4f761130a9a79b4464f751506c",
-    "output": "e9ba055231034eddc13b070ffaf331381de0970cca25f381bcad955cb9694ba4"
+    "input": "a7f4194a228f3bc5cb439b64177ba44bfeae7bf235cb50b05b3af15246391f1c",
+    "output": "566fc43992777fccf29db4c3c0ebc8ac27c8d306863a16e5ec3e470db86f99b3"
   },
   "assets/gif/icons/webstorm/webstorm.gif": {
-    "input": "774cea93b430b24f2cee5c21537066b76053bc3c998732bf5f1f038e2b6dfbd1",
-    "output": "efdeb15f5538e27310f354bea02229d5c4e131b11767d46afc3eca04eb02cfaf"
+    "input": "1b2bc5b0aee2e00db90275b563ab0efdfaa754e816efcf132096bc67b4b97c46",
+    "output": "c199f6fb345f98d5a885ad7e25ae683c9a13949c2741c3ce544b3df761eafc60"
   }
 }
