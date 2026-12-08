@@ -4,7 +4,7 @@ from pathlib import Path
 from html import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dock import VARIANTS, render_button
+from dock import SIZES, VARIANTS, render_button
 from theme import readable_text, resolve_theme
 
 icons = {
@@ -23,6 +23,7 @@ p.add_argument('--icon',default='terminal',help='Icono incluido o SVG en assets/
 p.add_argument('--force',action='store_true')
 p.add_argument('--style',choices=['dock','classic',*VARIANTS],default='dock',help='Estilo del botón')
 p.add_argument('--width',type=int,help='Ancho del SVG de ventana')
+p.add_argument('--size',choices=SIZES,help='Tamaño en floating o taskbar')
 p.add_argument('--show-label',action=argparse.BooleanOptionalAction,help='Mostrar la etiqueta en floating o taskbar')
 a=p.parse_args()
 palette=resolve_theme()
@@ -39,7 +40,7 @@ if a.style in VARIANTS:
     if a.show_label is not None:
         button["show_label"] = a.show_label
     try:
-        svg = render_button(button, a.style, palette)
+        svg = render_button(button, a.style, palette, size=a.size or "medium")
         path = Path("assets/buttons") / f"{a.nombre}.svg"
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w" if a.force else "x", encoding="utf-8") as output:
@@ -48,6 +49,8 @@ if a.style in VARIANTS:
         p.error(str(exc))
     print(f'<img src="{path.as_posix()}" alt="{escape(a.titulo)}">')
     sys.exit(0)
+if a.size is not None:
+    p.error('--size solo se aplica a floating o taskbar')
 if a.icon not in icons:
     p.error('Para dock y classic usa web, linkedin, folder, pulse o terminal')
 color=a.color or palette['mint']

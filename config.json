@@ -53,6 +53,7 @@
     "dock": {
       "type": "dock",
       "variant": "floating",
+      "size": "large",
       "buttons": [
         {
           "id": "github",

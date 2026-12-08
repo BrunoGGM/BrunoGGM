@@ -35,10 +35,10 @@ Para generar un botón independiente con la estética nueva:
 
 ```sh
 python3 scripts/ui.py button blog Blog --icon web --color "#55C4C5" --style taskbar
-python3 scripts/ui.py button github-demo GitHub --icon github --style floating --no-show-label
+python3 scripts/ui.py button github-demo GitHub --icon github --style floating --size large --no-show-label
 ```
 
-Los estilos `floating` y `taskbar` también aceptan un SVG en `assets/dock/icons/` con `--icon`. Usa `--show-label` o `--no-show-label` para controlar el texto visible. En el README usa el SVG de salida dentro de un enlace con el destino deseado. [Ver la configuración del dock](../INSTALACION.md#personalizar-el-dock).
+Los estilos `floating` y `taskbar` también aceptan un SVG en `assets/dock/icons/` con `--icon`. Elige `--size small|medium|large` para el tamaño del botón. Usa `--show-label` o `--no-show-label` para controlar el texto visible. En el README usa el SVG de salida dentro de un enlace con el destino deseado. [Ver la configuración del dock](../INSTALACION.md#personalizar-el-dock).
 
 ## Actualizar la tarjeta local
 

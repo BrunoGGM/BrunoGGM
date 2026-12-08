@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from dock import VARIANTS, icon_source
+from dock import SIZES, VARIANTS, icon_source
 from theme import ROOT, load_config
 
 ID = re.compile(r"[a-z][a-z0-9_-]{0,47}")
@@ -30,9 +30,12 @@ def line(value, field, limit, optional=False):
 
 
 def validate_dock(dock, field):
-    object_fields(dock, field, {"type", "variant", "buttons"})
+    object_fields(dock, field, {"type", "variant", "size", "buttons"})
     if dock.get("variant") not in VARIANTS:
         raise ValueError(f"{field}.variant debe ser floating o taskbar")
+    size = dock.get("size", "medium")
+    if not isinstance(size, str) or size not in SIZES:
+        raise ValueError(f"{field}.size debe ser small, medium o large")
     buttons = dock.get("buttons")
     if not isinstance(buttons, list) or not buttons:
         raise ValueError(f"{field}.buttons debe incluir al menos un botón")

@@ -73,7 +73,8 @@ def render_profile(settings, palette):
             window = settings["windows"][key]
             if window.get("type") == "dock":
                 section, buttons = render_dock(
-                    key, window["variant"], window["buttons"], palette, width_percent=width
+                    key, window["variant"], window["buttons"], palette,
+                    size=window.get("size", "medium"), width_percent=width,
                 )
                 section_assets.update(buttons)
             else:

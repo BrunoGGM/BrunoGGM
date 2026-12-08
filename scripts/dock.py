@@ -9,6 +9,7 @@ from theme import ROOT, blend, readable_text
 
 SVG = "http://www.w3.org/2000/svg"
 VARIANTS = ("floating", "taskbar")
+SIZES = {"small": 0.83, "medium": 1.0, "large": 1.35}
 GLYPHS = {
     "web": '<circle r="14"/><ellipse rx="6" ry="14"/><path d="M-14 0H14M-11 -8H11M-11 8H11"/>',
     "linkedin": (
@@ -93,7 +94,7 @@ def button_dimensions(button, variant):
     return (max(60, 34 + 7 * len(button["label"])) if show_label else 46), 42, show_label
 
 
-def render_button(button, variant, palette, *, first=True, last=True):
+def render_button(button, variant, palette, *, size="medium", first=True, last=True):
     width, height, show_label = button_dimensions(button, variant)
     tone = button.get("color", "neutral" if button["icon"] == "github" else "color1")
     surface = palette["panel"]
@@ -157,24 +158,26 @@ def render_button(button, variant, palette, *, first=True, last=True):
         )
         art = frame + glyph + label_markup + divider + custom_accent
 
+    scale = SIZES[size]
     return (
-        f'<svg xmlns="{SVG}" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
+        f'<svg xmlns="{SVG}" width="{round(width * scale)}" height="{round(height * scale)}" '
+        f'viewBox="0 0 {width} {height}">'
         f'<title>{label}</title>{tray}'
         f'<g fill="{ink}" font-family="monospace" font-weight="bold">{art}</g></svg>\n'
     )
 
 
-def render_dock(key, variant, buttons: Sequence[dict], palette, *, width_percent=100):
+def render_dock(key, variant, buttons: Sequence[dict], palette, *, size="medium", width_percent=100):
     assets = {}
     links = []
     max_width = (300 if variant == "floating" else 350) * width_percent / 100
     native_width = sum(button_dimensions(button, variant)[0] for button in buttons)
-    scale = min(1, max_width / native_width)
+    scale = SIZES[size] * min(1, max_width / native_width)
     for index, button in enumerate(buttons):
         path = Path(f'assets/buttons/{key}/{button["id"]}.svg')
         width, height, _ = button_dimensions(button, variant)
         assets[path] = render_button(
-            button, variant, palette, first=index == 0, last=index == len(buttons) - 1
+            button, variant, palette, size=size, first=index == 0, last=index == len(buttons) - 1
         )
         href = escape(button["href"])
         label = escape(button["label"])
