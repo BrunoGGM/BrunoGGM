@@ -59,7 +59,7 @@
     },
     "dock": {
       "type": "dock",
-      "variant": "floating",
+      "variant": "taskbar",
       "size": "large",
       "buttons": [
         {
