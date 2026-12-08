@@ -42,6 +42,14 @@ Elige web, linkedin, folder, pulse o terminal. Para añadir otro dibujo, amplía
 
 Ejecuta `python3 scripts/preview.py` y abre preview/index.html. El script sobrescribe la maqueta a partir del README. Edita el README y no el HTML generado. Solo interpreta esta plantilla y sus bloques TypeScript. Comprueba también la vista previa de GitHub porque aplica estilos propios.
 
+## theme_preview.py · visualizar todas las paletas
+
+```sh
+python3 scripts/theme_preview.py
+```
+
+Genera `themes/theme.md` y las imágenes SVG de `assets/themes`. La página muestra los temas en filas de dos y los seis colores de cada variante `light`, `muted` y `outlined` en bloques de tres colores.
+
 ## stats.py · estadísticas opcionales
 
 El perfil utiliza servicios externos por defecto. Para generar una tarjeta local, define GH_TOKEN en tu entorno y ejecuta `python3 scripts/stats.py`. Nunca guardes el token en el repositorio. Consulta el calendario visible de BrunoGGM mediante GraphQL y sobrescribe assets/stats/activity.svg con el total y las rachas en UTC. No cambia el README. Para enlazar la tarjeta o programar su actualización consulta INSTALACION.md.

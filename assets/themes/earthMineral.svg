@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ viewBox="0 0 360 390" width="360" height="390"
+ role="img">
+<title>earthMineral theme preview</title>
+<rect width="100%" height="100%" rx="12" fill="#111827"/>
+<text x="18" y="28" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="18" font-weight="700">earthMineral</text>
+<text x="18" y="44" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12">light</text>
+<rect x="18" y="54" width="106" height="38" rx="7" fill="#A4B696"/><text x="71" y="68" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color1</text><text x="71" y="83" text-anchor="middle" fill="#000000" font-size="8">#A4B696</text>
+<rect x="130" y="54" width="106" height="38" rx="7" fill="#DC8A78"/><text x="183" y="68" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color2</text><text x="183" y="83" text-anchor="middle" fill="#000000" font-size="8">#DC8A78</text>
+<rect x="242" y="54" width="106" height="38" rx="7" fill="#DCB573"/><text x="295" y="68" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color3</text><text x="295" y="83" text-anchor="middle" fill="#000000" font-size="8">#DCB573</text>
+<rect x="18" y="98" width="106" height="38" rx="7" fill="#8DA3B5"/><text x="71" y="112" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color4</text><text x="71" y="127" text-anchor="middle" fill="#000000" font-size="8">#8DA3B5</text>
+<rect x="130" y="98" width="106" height="38" rx="7" fill="#7EB4AD"/><text x="183" y="112" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color5</text><text x="183" y="127" text-anchor="middle" fill="#000000" font-size="8">#7EB4AD</text>
+<rect x="242" y="98" width="106" height="38" rx="7" fill="#B98B9F"/><text x="295" y="112" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color6</text><text x="295" y="127" text-anchor="middle" fill="#000000" font-size="8">#B98B9F</text>
+<text x="18" y="156" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12">muted</text>
+<rect x="18" y="166" width="106" height="38" rx="7" fill="#79916E"/><text x="71" y="180" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color1</text><text x="71" y="195" text-anchor="middle" fill="#000000" font-size="8">#79916E</text>
+<rect x="130" y="166" width="106" height="38" rx="7" fill="#B76957"/><text x="183" y="180" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color2</text><text x="183" y="195" text-anchor="middle" fill="#000000" font-size="8">#B76957</text>
+<rect x="242" y="166" width="106" height="38" rx="7" fill="#BA944F"/><text x="295" y="180" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color3</text><text x="295" y="195" text-anchor="middle" fill="#000000" font-size="8">#BA944F</text>
+<rect x="18" y="210" width="106" height="38" rx="7" fill="#678196"/><text x="71" y="224" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color4</text><text x="71" y="239" text-anchor="middle" fill="#000000" font-size="8">#678196</text>
+<rect x="130" y="210" width="106" height="38" rx="7" fill="#598D89"/><text x="183" y="224" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color5</text><text x="183" y="239" text-anchor="middle" fill="#000000" font-size="8">#598D89</text>
+<rect x="242" y="210" width="106" height="38" rx="7" fill="#95687C"/><text x="295" y="224" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">color6</text><text x="295" y="239" text-anchor="middle" fill="#FFFFFF" font-size="8">#95687C</text>
+<text x="18" y="268" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12">outlined</text>
+<rect x="18" y="278" width="106" height="38" rx="7" fill="#1A261B" stroke="#AFBAAE" stroke-width="2"/><text x="71" y="292" text-anchor="middle" fill="#AFBAAE" font-size="9" font-weight="700">color1</text><text x="71" y="307" text-anchor="middle" fill="#FFFFFF" font-size="8">#AFBAAE</text>
+<rect x="130" y="278" width="106" height="38" rx="7" fill="#2F1B17" stroke="#BF9582" stroke-width="2"/><text x="183" y="292" text-anchor="middle" fill="#BF9582" font-size="9" font-weight="700">color2</text><text x="183" y="307" text-anchor="middle" fill="#FFFFFF" font-size="8">#BF9582</text>
+<rect x="242" y="278" width="106" height="38" rx="7" fill="#2D2614" stroke="#C8B385" stroke-width="2"/><text x="295" y="292" text-anchor="middle" fill="#C8B385" font-size="9" font-weight="700">color3</text><text x="295" y="307" text-anchor="middle" fill="#FFFFFF" font-size="8">#C8B385</text>
+<rect x="18" y="322" width="106" height="38" rx="7" fill="#19222D" stroke="#93A0AC" stroke-width="2"/><text x="71" y="336" text-anchor="middle" fill="#93A0AC" font-size="9" font-weight="700">color4</text><text x="71" y="351" text-anchor="middle" fill="#FFFFFF" font-size="8">#93A0AC</text>
+<rect x="130" y="322" width="106" height="38" rx="7" fill="#162829" stroke="#96B8B6" stroke-width="2"/><text x="183" y="336" text-anchor="middle" fill="#96B8B6" font-size="9" font-weight="700">color5</text><text x="183" y="351" text-anchor="middle" fill="#FFFFFF" font-size="8">#96B8B6</text>
+<rect x="242" y="322" width="106" height="38" rx="7" fill="#271B23" stroke="#B595A5" stroke-width="2"/><text x="295" y="336" text-anchor="middle" fill="#B595A5" font-size="9" font-weight="700">color6</text><text x="295" y="351" text-anchor="middle" fill="#FFFFFF" font-size="8">#B595A5</text>
+</svg>

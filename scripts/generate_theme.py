@@ -83,6 +83,7 @@ def regenerate():
     # Rewrite README parameters before rebuilding the preview from README.
     subprocess.run([sys.executable, "scripts/readme_theme.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "scripts/preview.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "scripts/theme_preview.py"], cwd=ROOT, check=True)
 
     css = (
         ":root{color-scheme:dark;"
