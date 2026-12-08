@@ -89,7 +89,7 @@ def button_dimensions(button, variant):
     """Un lienzo de alto fijo, con espacio opcional para la etiqueta."""
     show_label = button.get("show_label", variant == "taskbar")
     if variant == "floating":
-        return 54, 58, show_label
+        return 58, 64, show_label
     return (max(60, 34 + 7 * len(button["label"])) if show_label else 46), 42, show_label
 
 
@@ -121,15 +121,15 @@ def render_button(button, variant, palette, *, first=True, last=True):
             tile_color = palette["desk"] if tone == "neutral" else accent
             tile_outline = ""
             glyph_color = readable_text(tile_color)
-        tile = f'<rect x="9" y="6" width="36" height="36" rx="6" fill="{tile_color}"{tile_outline}/>'
+        tile = f'<rect x="10" y="8" width="38" height="38" rx="6" fill="{tile_color}"{tile_outline}/>'
         glyph = icon_markup(
-            button["icon"], glyph_color, 27, 24, 26,
+            button["icon"], glyph_color, 29, 27, 32,
             linkedin_style="outline" if outlined else "badge",
         )
-        dot = f'<circle cx="27" cy="{46 if show_label else 50}" r="1.6" fill="{palette["mint"]}"/>'
+        dot = f'<circle cx="29" cy="{50 if show_label else 54}" r="1.6" fill="{palette["mint"]}"/>'
         max_length = min(48, 5.4 * len(button["label"]))
         label_markup = (
-            f'<text x="27" y="55" font-size="8" text-anchor="middle" '
+            f'<text x="29" y="60" font-size="8" text-anchor="middle" '
             f'textLength="{max_length}" lengthAdjust="spacingAndGlyphs">{label}</text>'
             if show_label else ""
         )
@@ -167,7 +167,7 @@ def render_button(button, variant, palette, *, first=True, last=True):
 def render_dock(key, variant, buttons: Sequence[dict], palette, *, width_percent=100):
     assets = {}
     links = []
-    max_width = (280 if variant == "floating" else 350) * width_percent / 100
+    max_width = (300 if variant == "floating" else 350) * width_percent / 100
     native_width = sum(button_dimensions(button, variant)[0] for button in buttons)
     scale = min(1, max_width / native_width)
     for index, button in enumerate(buttons):
