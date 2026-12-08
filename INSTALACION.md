@@ -17,7 +17,7 @@ El README y la vista previa se generan a partir de estos archivos. Si editas dir
 
 ### Personalizar la identidad
 
-Añade `profile` al archivo `config.json`, conservando `theme` y `variant`. Reemplaza los valores de ejemplo por los tuyos:
+La identidad, las ventanas y el orden ya están definidos en `config.json`. Para personalizar una copia, cambia los valores de `profile` por los tuyos. Este ejemplo muestra solo esa parte del archivo:
 
 ```json
 {
@@ -39,7 +39,7 @@ Revisa los textos de `content/` y reemplaza la experiencia, la ubicación, las c
 
 ### Mover o añadir ventanas
 
-Copia el objeto `layout` de [la configuración predeterminada](templates/defaults.json) a `config.json` si quieres cambiar el orden. Cada fila acepta uno o dos IDs. Una ventana ocupa el ancho completo. Dos se reparten el ancho por igual, salvo que indiques `widths` con dos porcentajes enteros que sumen 100. Quita un ID del layout para ocultar esa ventana.
+Edita `layout` directamente en `config.json` si quieres cambiar el orden. [Los valores predeterminados](templates/defaults.json) sirven de referencia. Cada fila acepta uno o dos IDs. Una ventana ocupa el ancho completo. Dos se reparten el ancho por igual, salvo que indiques `widths` con dos porcentajes enteros que sumen 100. Quita un ID del layout para ocultar esa ventana.
 
 Para añadir una ventana, crea `content/projects.md`, añade esta entrada dentro de `windows` y coloca `{"windows": ["projects"]}` donde quieras dentro de `layout`:
 
@@ -82,7 +82,7 @@ En este repositorio la rama principal es **`master`**. Cuando subes cambios de c
 
 Por defecto, la racha visible y las tarjetas desplegables consultan servicios externos. Si una tarjeta falla, el botón **Activity** abre el calendario en GitHub.
 
-Para activar la tarjeta local de rachas, añade `"stats": {"mode": "local"}` a `config.json`. Define `GH_TOKEN` en el entorno y ejecuta `python3 scripts/stats.py`, seguido de `python3 scripts/build_profile.py --readme-only`. Hasta que haya un SVG para el usuario configurado, el perfil mostrará un enlace al calendario. Las tarjetas desplegables mantienen sus servicios externos.
+Para activar la tarjeta local de rachas, cambia `stats.mode` a `local` en `config.json`. Define `GH_TOKEN` en el entorno y ejecuta `python3 scripts/stats.py`, seguido de `python3 scripts/build_profile.py --readme-only`. Hasta que haya un SVG para el usuario configurado, el perfil mostrará un enlace al calendario. Las tarjetas desplegables mantienen sus servicios externos.
 
 Puedes programar esa actualización copiando [el flujo de ejemplo](docs/stats.yml.example) a `.github/workflows/stats.yml`. El flujo consulta el calendario visible, calcula las rachas en UTC y guarda la tarjeta si cambia. Se ejecuta a diario a las 22:17 UTC y se puede lanzar manualmente.
 
