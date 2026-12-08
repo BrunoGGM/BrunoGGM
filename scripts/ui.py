@@ -1,7 +1,10 @@
 """Genera una barra de ventana o un botón SVG para Bruno.OS."""
-import argparse, re
+import argparse, re, sys
 from pathlib import Path
 from html import escape
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from theme import resolve_theme
 
 icons = {
  'web':'<circle r="14"/><ellipse rx="6" ry="14"/><path d="M-14 0H14M-11 -8H11M-11 8H11"/>',
@@ -14,25 +17,28 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('tipo',choices=['window','button'])
 p.add_argument('nombre')
 p.add_argument('titulo')
-p.add_argument('--color',default='#62d7c1')
+p.add_argument('--color',help='Color explícito; por defecto usa el tema activo')
 p.add_argument('--icon',choices=icons,default='terminal')
 p.add_argument('--force',action='store_true')
 p.add_argument('--style',choices=['dock','classic'],default='dock',help='Estilo del botón')
+p.add_argument('--width',type=int,help='Ancho del SVG de ventana')
 a=p.parse_args()
-if not re.fullmatch('[a-z0-9_-]+',a.nombre) or not re.fullmatch('#[0-9a-fA-F]{6}',a.color):
+palette=resolve_theme()
+color=a.color or palette['mint']
+if not re.fullmatch('[a-z0-9_-]+',a.nombre) or not re.fullmatch('#[0-9a-fA-F]{6}',color):
     p.error('Usa un nombre sencillo y un color #RRGGBB')
 btn=a.tipo=='button'
-width=260 if btn else max(600,125+16*len(a.titulo))
+width=260 if btn else (a.width or max(600,125+16*len(a.titulo)))
 title=escape(a.titulo)
-art=f'<g transform="translate(34 30)" fill="none" stroke="#142032" stroke-width="3">{icons[a.icon]}</g>' if btn else f'<text x="{width-74}" y="39">_ ×</text>'
+art=f'<g transform="translate(34 30)" fill="none" stroke="{palette["text"]}" stroke-width="3">{icons[a.icon]}</g>' if btn else f'<text x="{width-74}" y="39">_ ×</text>'
 folder='buttons' if btn else 'windows'
 path=Path(f'assets/{folder}/{a.nombre}.svg')
 path.parent.mkdir(parents=True,exist_ok=True)
 svg=f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="68" viewBox="0 0 {width} 68">
 <title>{title}</title>
-<g font-family="monospace" font-weight="bold" font-size="23" fill="#142032">
-<rect width="{width}" height="68" rx="7" fill="#243448"/>
-<rect x="2" y="2" width="{width-4}" height="58" rx="5" fill="{a.color}" stroke="#eefaff"/>
+<g font-family="monospace" font-weight="bold" font-size="23" fill="{palette['text']}">
+<rect width="{width}" height="68" rx="7" fill="{palette['desk']}"/>
+<rect x="2" y="2" width="{width-4}" height="58" rx="5" fill="{color}" stroke="{palette['ink']}"/>
 {art}<text x="{63 if btn else 20}" y="39">{title}</text></g></svg>"""
 if btn:
     if len(a.titulo)>20:
@@ -42,14 +48,14 @@ if btn:
     if a.style=='dock':
         svg=f"""<svg xmlns="http://www.w3.org/2000/svg" width="260" height="78" viewBox="0 0 260 78">
 <title>{title}</title>
-<rect x="2" y="2" width="256" height="74" rx="14" fill="#101923" stroke="{a.color}" stroke-width="3"/>
-<rect x="12" y="11" width="56" height="56" rx="10" fill="{a.color}"/>
+<rect x="2" y="2" width="256" height="74" rx="14" fill="{palette['panel']}" stroke="{color}" stroke-width="3"/>
+<rect x="12" y="11" width="56" height="56" rx="10" fill="{color}"/>
 <g font-family="monospace" font-weight="bold">
-<g transform="translate(6 9)" fill="#142032">{art}</g>
-<text x="80" y="40" font-size="{size}" fill="#f5f8ff">{title}</text>
+<g transform="translate(6 9)" fill="{palette['text']}">{art}</g>
+<text x="80" y="40" font-size="{size}" fill="{palette['ink']}">{title}</text>
 </g>
-<path d="M81 55h32" stroke="{a.color}" stroke-width="5" stroke-linecap="round"/>
-<path d="M231 26h10v10m0-10-13 13" fill="none" stroke="{a.color}" stroke-width="3"/>
+<path d="M81 55h32" stroke="{color}" stroke-width="5" stroke-linecap="round"/>
+<path d="M231 26h10v10m0-10-13 13" fill="none" stroke="{color}" stroke-width="3"/>
 </svg>"""
 with path.open('w' if a.force else 'x',encoding='utf8') as f:
     f.write(svg)

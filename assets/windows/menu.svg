@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 60" width="1000" height="60">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="68" viewBox="0 0 1000 68">
 <title>BRUNO.OS   v1.3    /    BrunoGGM     ·     MX</title>
-<style>rect{fill:#62d7c1}text{font:bold 27px monospace;fill:#12212e}</style>
-<rect width="100%" height="100%" rx="7"/><text x="16" y="39">BRUNO.OS   v1.3    /    BrunoGGM     ·     MX</text><text x="984" y="39" text-anchor="end">_ ×</text></svg>
+<g font-family="monospace" font-weight="bold" font-size="23" fill="#000000">
+<rect width="1000" height="68" rx="7" fill="#16131B"/>
+<rect x="2" y="2" width="996" height="58" rx="5" fill="#83C8B5" stroke="#FFFFFF"/>
+<text x="926" y="39">_ ×</text><text x="20" y="39">BRUNO.OS   v1.3    /    BrunoGGM     ·     MX</text></g></svg>

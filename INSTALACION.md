@@ -13,12 +13,33 @@ Si el perfil ya está publicado, empieza por **Editar el perfil**. Usa **Instala
 | Un GIF o un icono animado | `assets/gif/`. Cada tecnología tiene su carpeta en `assets/gif/icons/`. Los SVG de origen están en `assets/icons/`. |
 | El destino de un botón | El atributo `href` del acceso en el README. Su imagen está en `assets/buttons/`. |
 
+### Cambiar el tema
+
+Edita únicamente `config.json` y selecciona un tema y una variante disponibles:
+
+```json
+{
+  "theme": "catppuccin",
+  "variant": "light"
+}
+```
+
+Las variantes son `light`, `muted` y `outlined`. Los temas disponibles están definidos por las claves de `themes/themes.json`. Desde la raíz ejecuta:
+
+```sh
+python3 scripts/generate_theme.py
+```
+
+Este comando valida la configuración, regenera las ventanas, botones, GIFs, maqueta y referencias cromáticas del README. Repite el mismo comando dos veces para comprobar que no produce cambios innecesarios. Al subir el cambio de `config.json` a `main`, el workflow `Update Bruno.OS theme` genera y publica automáticamente los assets. También puede ejecutarse manualmente desde Actions. Para recuperar una configuración anterior, restaura el `config.json` anterior o usa `git checkout <commit> -- config.json`.
+
+Para añadir un tema, añade una clave nueva en `themes/themes.json` con las mismas variantes y las seis claves `color1` a `color6`. Las variantes `light` y `muted` usan cadenas hexadecimales; `outlined` usa objetos `{ "background": "#...", "accent": "#..." }`. No es necesario modificar los scripts.
+
 ### Crear recursos y revisar cambios
 
 Desde la raíz del repositorio, puedes generar una barra, un botón o un icono:
 
 ```sh
-python3 scripts/ui.py window lab "~/bruno/lab.txt" --color "#ff82c1"
+python3 scripts/ui.py window lab "~/bruno/lab.txt"
 python3 scripts/ui.py button blog Blog --icon web
 python3 scripts/icon.py mi-logo.png mi-herramienta --position 22
 python3 scripts/preview.py

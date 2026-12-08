@@ -2,6 +2,16 @@
 
 Ejecuta los comandos desde la raíz del repositorio con Python 3.10 o posterior. Los generadores imprimen la etiqueta que debes pegar en README.md. Así eliges dónde va cada pieza. Usa `--help` para consultar opciones y `--force` solo cuando quieras reemplazar un recurso.
 
+## generate_theme.py · cambiar el tema completo
+
+Edita `config.json` y ejecuta:
+
+```sh
+python3 scripts/generate_theme.py
+```
+
+El comando valida `theme` y `variant`, carga `themes/themes.json` y regenera ventanas, botones, GIFs de iconos, la maqueta y las referencias cromáticas del README. Es determinista y puede ejecutarse varias veces.
+
 ## icon.py · animar un logotipo
 
 Es el único script que requiere Pillow. Usa un PNG transparente, preferiblemente de 128 px o más. Si tienes un SVG, expórtalo primero a PNG.
@@ -16,8 +26,8 @@ Crea assets/gif/icons/rust/rust.gif con rebote, brillo y destello. La posición 
 ## ui.py · ventanas y botones
 
 ```sh
-python3 scripts/ui.py window lab "~/bruno/lab.txt" --color "#ff82c1"
-python3 scripts/ui.py button blog Blog --icon web --color "#ffcf62"
+python3 scripts/ui.py window lab "~/bruno/lab.txt"
+python3 scripts/ui.py button blog Blog --icon web
 ```
 
 La ventana genera una barra en assets/windows. Coloca debajo texto o una tabla HTML. Los controles de ventana son decorativos. El botón se guarda en assets/buttons. Para hacerlo clicable, añade el destino en el README.
@@ -41,7 +51,7 @@ El perfil utiliza servicios externos por defecto. Para generar una tarjeta local
 Todos los botones tienen un lienzo de 260 × 78. Muéstralos a 160 × 48 en el README. El estilo predeterminado `dock` usa fondo oscuro, icono de color y flecha. Con `classic` recuperas el fondo de color. El texto se ajusta hasta 20 caracteres, aunque conviene usar etiquetas cortas.
 
 ```sh
-python3 scripts/ui.py button repos Repositories --icon folder --color "#ffcf62" --style dock --force
+python3 scripts/ui.py button repos Repositories --icon folder --style dock --force
 python3 scripts/ui.py button web Website --icon web --style classic --force
 python3 scripts/preview.py
 ```

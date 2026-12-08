@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 60" width="1000" height="60">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="68" viewBox="0 0 400 68">
 <title>~/github/stats.monitor</title>
-<style>rect{fill:#baa5ff}text{font:bold 27px monospace;fill:#12212e}</style>
-<rect width="100%" height="100%" rx="7"/><text x="16" y="39">~/github/stats.monitor</text><text x="984" y="39" text-anchor="end">_ ×</text></svg>
+<g font-family="monospace" font-weight="bold" font-size="23" fill="#000000">
+<rect width="400" height="68" rx="7" fill="#16131B"/>
+<rect x="2" y="2" width="396" height="58" rx="5" fill="#B5A2E1" stroke="#FFFFFF"/>
+<text x="326" y="39">_ ×</text><text x="20" y="39">~/github/stats.monitor</text></g></svg>

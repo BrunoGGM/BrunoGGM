@@ -1,0 +1,444 @@
+{
+  "catppuccin": {
+    "light": {
+      "color1": "#83C8B5",
+      "color2": "#E696B3",
+      "color3": "#E9B088",
+      "color4": "#E6CD88",
+      "color5": "#8CB9E5",
+      "color6": "#B5A2E1"
+    },
+    "muted": {
+      "color1": "#5DA598",
+      "color2": "#C77795",
+      "color3": "#CE9168",
+      "color4": "#CCB36C",
+      "color5": "#6898BE",
+      "color6": "#9782C3"
+    },
+    "outlined": {
+      "color1": { "background": "#162A28", "accent": "#9FDEC4" },
+      "color2": { "background": "#2F1825", "accent": "#DF8CAF" },
+      "color3": { "background": "#2F2116", "accent": "#E4B299" },
+      "color4": { "background": "#2E2815", "accent": "#EBD57D" },
+      "color5": { "background": "#152436", "accent": "#A0CBE6" },
+      "color6": { "background": "#221C35", "accent": "#BABAE3" }
+    }
+  },
+  "earthMineral": {
+    "light": {
+      "color1": "#A4B696",
+      "color2": "#DC8A78",
+      "color3": "#DCB573",
+      "color4": "#8DA3B5",
+      "color5": "#7EB4AD",
+      "color6": "#B98B9F"
+    },
+    "muted": {
+      "color1": "#79916E",
+      "color2": "#B76957",
+      "color3": "#BA944F",
+      "color4": "#678196",
+      "color5": "#598D89",
+      "color6": "#95687C"
+    },
+    "outlined": {
+      "color1": { "background": "#1A261B", "accent": "#AFBAAE" },
+      "color2": { "background": "#2F1B17", "accent": "#BF9582" },
+      "color3": { "background": "#2D2614", "accent": "#C8B385" },
+      "color4": { "background": "#19222D", "accent": "#93A0AC" },
+      "color5": { "background": "#162829", "accent": "#96B8B6" },
+      "color6": { "background": "#271B23", "accent": "#B595A5" }
+    }
+  },
+  "tokyoNight": {
+    "light": {
+      "color1": "#80D1FB",
+      "color2": "#79A3F2",
+      "color3": "#B899F1",
+      "color4": "#F6768C",
+      "color5": "#76D7C6",
+      "color6": "#DDAB67"
+    },
+    "muted": {
+      "color1": "#579BD1",
+      "color2": "#5B7CC1",
+      "color3": "#8E73B9",
+      "color4": "#BF576F",
+      "color5": "#52A294",
+      "color6": "#B0884A"
+    },
+    "outlined": {
+      "color1": { "background": "#182530", "accent": "#A3C8E0" },
+      "color2": { "background": "#1A2236", "accent": "#7794BF" },
+      "color3": { "background": "#231E34", "accent": "#AFA1D2" },
+      "color4": { "background": "#301A24", "accent": "#D18099" },
+      "color5": { "background": "#152927", "accent": "#9FCDC3" },
+      "color6": { "background": "#2C2419", "accent": "#C9AC89" }
+    }
+  },
+  "monochrome": {
+    "light": {
+      "color1": "#D8763E",
+      "color2": "#C7C2B8",
+      "color3": "#A6A8AC",
+      "color4": "#8B959D",
+      "color5": "#B3ABA0",
+      "color6": "#C48866"
+    },
+    "muted": {
+      "color1": "#B05B2F",
+      "color2": "#767E87",
+      "color3": "#6B6762",
+      "color4": "#5A5E6A",
+      "color5": "#7A7269",
+      "color6": "#9C6C43"
+    },
+    "outlined": {
+      "color1": { "background": "#2D1C15", "accent": "#C79270" },
+      "color2": { "background": "#1C2025", "accent": "#D3D7DC" },
+      "color3": { "background": "#211F1B", "accent": "#C0C1B8" },
+      "color4": { "background": "#171D22", "accent": "#8F959C" },
+      "color5": { "background": "#201E1A", "accent": "#BABBB4" },
+      "color6": { "background": "#291E17", "accent": "#C1A185" }
+    }
+  },
+  "crt": {
+    "light": {
+      "color1": "#60DA88",
+      "color2": "#B6C0BB",
+      "color3": "#99A59F",
+      "color4": "#818F8B",
+      "color5": "#A2B0A9",
+      "color6": "#4DB474"
+    },
+    "muted": {
+      "color1": "#409B61",
+      "color2": "#6F7974",
+      "color3": "#5E675F",
+      "color4": "#4D5754",
+      "color5": "#65726B",
+      "color6": "#317F4E"
+    },
+    "outlined": {
+      "color1": { "background": "#15271D", "accent": "#87C8A8" },
+      "color2": { "background": "#1C2121", "accent": "#C9D8D1" },
+      "color3": { "background": "#191E1C", "accent": "#9CA2A1" },
+      "color4": { "background": "#181C1B", "accent": "#8C9390" },
+      "color5": { "background": "#18201D", "accent": "#97A09C" },
+      "color6": { "background": "#13261D", "accent": "#73AC8F" }
+    }
+  },
+  "crimsonSand": {
+    "light": {
+      "color1": "#D85964",
+      "color2": "#DDD4C7",
+      "color3": "#C6BDAC",
+      "color4": "#A69D90",
+      "color5": "#BEA5A4",
+      "color6": "#BD4A56"
+    },
+    "muted": {
+      "color1": "#AA404A",
+      "color2": "#8A8377",
+      "color3": "#756B63",
+      "color4": "#605951",
+      "color5": "#7D6A6B",
+      "color6": "#862E37"
+    },
+    "outlined": {
+      "color1": { "background": "#2A1518", "accent": "#CA7D89" },
+      "color2": { "background": "#21211D", "accent": "#E6DDD8" },
+      "color3": { "background": "#1D1D1A", "accent": "#BBB9B5" },
+      "color4": { "background": "#1A1A18", "accent": "#979591" },
+      "color5": { "background": "#201B1D", "accent": "#C0B2B5" },
+      "color6": { "background": "#281517", "accent": "#B06C6C" }
+    }
+  },
+  "blueprint": {
+    "light": {
+      "color1": "#4D86F0",
+      "color2": "#C5CFD9",
+      "color3": "#A1B0C0",
+      "color4": "#8798AA",
+      "color5": "#9BB1C6",
+      "color6": "#3D6CD3"
+    },
+    "muted": {
+      "color1": "#3966BE",
+      "color2": "#778796",
+      "color3": "#627281",
+      "color4": "#50606F",
+      "color5": "#687A8B",
+      "color6": "#2A4F99"
+    },
+    "outlined": {
+      "color1": { "background": "#142136", "accent": "#7896CE" },
+      "color2": { "background": "#1B1F24", "accent": "#CDD7E8" },
+      "color3": { "background": "#181C1F", "accent": "#A8AEB6" },
+      "color4": { "background": "#151A1F", "accent": "#8A929C" },
+      "color5": { "background": "#181F2A", "accent": "#9AACBD" },
+      "color6": { "background": "#131B2F", "accent": "#5E81BE" }
+    }
+  },
+  "retroNasa": {
+    "light": {
+      "color1": "#E7A535",
+      "color2": "#DAD1C5",
+      "color3": "#B5AEA3",
+      "color4": "#8C9181",
+      "color5": "#9BA1A8",
+      "color6": "#D45A38"
+    },
+    "muted": {
+      "color1": "#B88327",
+      "color2": "#9B968A",
+      "color3": "#7B786E",
+      "color4": "#656860",
+      "color5": "#687077",
+      "color6": "#A8462A"
+    },
+    "outlined": {
+      "color1": { "background": "#292112", "accent": "#D8B277" },
+      "color2": { "background": "#22231E", "accent": "#E2DCCE" },
+      "color3": { "background": "#1D1C18", "accent": "#B3B1AA" },
+      "color4": { "background": "#1A1F1B", "accent": "#939991" },
+      "color5": { "background": "#1A1E21", "accent": "#A4A9B0" },
+      "color6": { "background": "#2D1914", "accent": "#BC7563" }
+    }
+  },
+  "deepHorizon": {
+    "light": {
+      "color1": "#B96546",
+      "color2": "#8D9FA2",
+      "color3": "#5C868E",
+      "color4": "#6D8488",
+      "color5": "#A67A64",
+      "color6": "#9F4F36"
+    },
+    "muted": {
+      "color1": "#8D4227",
+      "color2": "#5C6E71",
+      "color3": "#395D63",
+      "color4": "#465C60",
+      "color5": "#714838",
+      "color6": "#763420"
+    },
+    "outlined": {
+      "color1": { "background": "#2A170E", "accent": "#BA7C63" },
+      "color2": { "background": "#192223", "accent": "#95A09C" },
+      "color3": { "background": "#0E242A", "accent": "#6B9196" },
+      "color4": { "background": "#142123", "accent": "#77888C" },
+      "color5": { "background": "#271812", "accent": "#A48A79" },
+      "color6": { "background": "#29160F", "accent": "#9A604F" }
+    }
+  },
+  "stellarExploration": {
+    "light": {
+      "color1": "#D3D9D5",
+      "color2": "#D0A34D",
+      "color3": "#D1603D",
+      "color4": "#B42B3C",
+      "color5": "#31496E",
+      "color6": "#212E42"
+    },
+    "muted": {
+      "color1": "#A6ABA5",
+      "color2": "#A47F36",
+      "color3": "#A4462D",
+      "color4": "#8B202F",
+      "color5": "#263756",
+      "color6": "#17212C"
+    },
+    "outlined": {
+      "color1": { "background": "#23272A", "accent": "#D7DBDE" },
+      "color2": { "background": "#2C2418", "accent": "#C6AE7F" },
+      "color3": { "background": "#2D1913", "accent": "#B07158" },
+      "color4": { "background": "#261015", "accent": "#984A52" },
+      "color5": { "background": "#131B26", "accent": "#5D7499" },
+      "color6": { "background": "#0F161F", "accent": "#3F546C" }
+    }
+  },
+  "bioMecha": {
+    "light": {
+      "color1": "#9B5FCB",
+      "color2": "#8DDA5E",
+      "color3": "#E97642",
+      "color4": "#5549B5",
+      "color5": "#7666C0",
+      "color6": "#1F1F2F"
+    },
+    "muted": {
+      "color1": "#784CA3",
+      "color2": "#6FAD4B",
+      "color3": "#BB6036",
+      "color4": "#463D92",
+      "color5": "#5D5294",
+      "color6": "#2A2640"
+    },
+    "outlined": {
+      "color1": { "background": "#1E1829", "accent": "#A483BF" },
+      "color2": { "background": "#1A2614", "accent": "#9FC88F" },
+      "color3": { "background": "#2D1912", "accent": "#C68F68" },
+      "color4": { "background": "#15172B", "accent": "#6964A1" },
+      "color5": { "background": "#1A1A2C", "accent": "#928CBF" },
+      "color6": { "background": "#13141F", "accent": "#827FA4" }
+    }
+  },
+  "nightJazz": {
+    "light": {
+      "color1": "#507BE0",
+      "color2": "#3EB267",
+      "color3": "#DA4140",
+      "color4": "#E6C143",
+      "color5": "#E17D34",
+      "color6": "#9C2929"
+    },
+    "muted": {
+      "color1": "#3E62B3",
+      "color2": "#308E55",
+      "color3": "#B03533",
+      "color4": "#BC9C36",
+      "color5": "#B5642B",
+      "color6": "#782221"
+    },
+    "outlined": {
+      "color1": { "background": "#161E32", "accent": "#788BCD" },
+      "color2": { "background": "#132B1A", "accent": "#6DB894" },
+      "color3": { "background": "#2E1615", "accent": "#C97777" },
+      "color4": { "background": "#2D2511", "accent": "#DAC880" },
+      "color5": { "background": "#2F1C10", "accent": "#CB9567" },
+      "color6": { "background": "#261112", "accent": "#A75558" }
+    }
+  },
+  "lab": {
+    "light": {
+      "color1": "#01A1FF",
+      "color2": "#0266FF",
+      "color3": "#B7C3CA",
+      "color4": "#FF9800",
+      "color5": "#FF5500",
+      "color6": "#23292E"
+    },
+    "muted": {
+      "color1": "#2B88C4",
+      "color2": "#2B5CA8",
+      "color3": "#798591",
+      "color4": "#C88220",
+      "color5": "#C75420",
+      "color6": "#283039"
+    },
+    "outlined": {
+      "color1": { "background": "#102232", "accent": "#6DACDB" },
+      "color2": { "background": "#0E1B32", "accent": "#688CD6" },
+      "color3": { "background": "#1B1F24", "accent": "#BAC6CF" },
+      "color4": { "background": "#2E210F", "accent": "#DBA85E" },
+      "color5": { "background": "#30190C", "accent": "#DE7E4C" },
+      "color6": { "background": "#161A1E", "accent": "#9B9594" }
+    }
+  },
+  "cyberNoir": {
+    "light": {
+      "color1": "#CB2789",
+      "color2": "#EC78C1",
+      "color3": "#9F7BE2",
+      "color4": "#5347C7",
+      "color5": "#4A7083",
+      "color6": "#48133C"
+    },
+    "muted": {
+      "color1": "#A0236D",
+      "color2": "#BB5F99",
+      "color3": "#7B60B1",
+      "color4": "#41389B",
+      "color5": "#3A5865",
+      "color6": "#33112A"
+    },
+    "outlined": {
+      "color1": { "background": "#2A101F", "accent": "#CC6BA5" },
+      "color2": { "background": "#2B1722", "accent": "#DE96BA" },
+      "color3": { "background": "#1E1A2D", "accent": "#A791C4" },
+      "color4": { "background": "#14152D", "accent": "#6F66BE" },
+      "color5": { "background": "#142025", "accent": "#7491A0" },
+      "color6": { "background": "#1D0E1A", "accent": "#9B5686" }
+    }
+  },
+  "retroStation": {
+    "light": {
+      "color1": "#E02527",
+      "color2": "#37A751",
+      "color3": "#1E6BC5",
+      "color4": "#D7DCE2",
+      "color5": "#8D959F",
+      "color6": "#242830"
+    },
+    "muted": {
+      "color1": "#AF282A",
+      "color2": "#2E7F41",
+      "color3": "#225591",
+      "color4": "#9AA2AB",
+      "color5": "#68707B",
+      "color6": "#1D2125"
+    },
+    "outlined": {
+      "color1": { "background": "#2E1114", "accent": "#D25B5F" },
+      "color2": { "background": "#122919", "accent": "#65BE7E" },
+      "color3": { "background": "#122034", "accent": "#6194C2" },
+      "color4": { "background": "#1D2328", "accent": "#DDE3E8" },
+      "color5": { "background": "#191D20", "accent": "#989FA6" },
+      "color6": { "background": "#15171C", "accent": "#7C8186" }
+    }
+  },
+  "ancestralRelic": {
+    "light": {
+      "color1": "#55C4C5",
+      "color2": "#2D86BF",
+      "color3": "#F0BF00",
+      "color4": "#9BBC88",
+      "color5": "#F38B24",
+      "color6": "#474948"
+    },
+    "muted": {
+      "color1": "#3F9A9B",
+      "color2": "#246893",
+      "color3": "#C29A1A",
+      "color4": "#769566",
+      "color5": "#C2701E",
+      "color6": "#373A39"
+    },
+    "outlined": {
+      "color1": { "background": "#132828", "accent": "#7BBCBF" },
+      "color2": { "background": "#112332", "accent": "#639DC0" },
+      "color3": { "background": "#2A220E", "accent": "#E7CA54" },
+      "color4": { "background": "#192417", "accent": "#A7BC9A" },
+      "color5": { "background": "#2B1B0E", "accent": "#D49557" },
+      "color6": { "background": "#191B1D", "accent": "#8E9091" }
+    }
+  },
+  "runesAsh": {
+    "light": {
+      "color1": "#5773A3",
+      "color2": "#BC322C",
+      "color3": "#6FABA9",
+      "color4": "#B4884B",
+      "color5": "#B5ACA1",
+      "color6": "#292D32"
+    },
+    "muted": {
+      "color1": "#425677",
+      "color2": "#902923",
+      "color3": "#568384",
+      "color4": "#8C6839",
+      "color5": "#8A8078",
+      "color6": "#232428"
+    },
+    "outlined": {
+      "color1": { "background": "#151E2D", "accent": "#7286AB" },
+      "color2": { "background": "#2E1311", "accent": "#AF5B5E" },
+      "color3": { "background": "#142423", "accent": "#91B8B4" },
+      "color4": { "background": "#292010", "accent": "#B49972" },
+      "color5": { "background": "#211F1D", "accent": "#BEB8AC" },
+      "color6": { "background": "#161A1E", "accent": "#909292" }
+    }
+  }
+}

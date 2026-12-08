@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 48" width="600" height="48">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="68" viewBox="0 0 400 68">
 <title>~/toolbox</title>
-<style>rect{fill:#ffcf62}text{font:bold 22px monospace;fill:#12212e}</style>
-<rect width="100%" height="100%" rx="7"/><text x="16" y="31">~/toolbox</text><text x="584" y="31" text-anchor="end">_ ×</text></svg>
+<g font-family="monospace" font-weight="bold" font-size="23" fill="#000000">
+<rect width="400" height="68" rx="7" fill="#16131B"/>
+<rect x="2" y="2" width="396" height="58" rx="5" fill="#E6CD88" stroke="#FFFFFF"/>
+<text x="326" y="39">_ ×</text><text x="20" y="39">~/toolbox</text></g></svg>

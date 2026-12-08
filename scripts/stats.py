@@ -1,6 +1,8 @@
-import datetime as dt,json,os,urllib.request as u
+import datetime as dt,json,os,sys,urllib.request as u
 from pathlib import Path
 from xml.sax.saxutils import escape
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from theme import resolve_theme
 today=dt.datetime.now(dt.timezone.utc).date()
 def api(q):
  req=u.Request('https://api.github.com/graphql',json.dumps(dict(query=q)).encode(),{'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json'})
@@ -8,13 +10,16 @@ def api(q):
  if r.get('errors'):raise RuntimeError(r['errors'])
  return r['data']['user']
 def render(values,note):
- s='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="222" viewBox="0 0 1000 222"><rect width="1000" height="222" fill="#162c39"/><rect x="28" y="2" width="945" height="194" rx="8" fill="#101923" stroke="#baa5ff"/><path fill="#baa5ff" d="M28 2h945v40H28z"/><g font-family="monospace" font-weight="bold">'
+ palette=resolve_theme()
+ c=palette['colors']
+ s=f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="222" viewBox="0 0 1000 222"><rect width="1000" height="222" fill="{palette["desk"]}"/><rect x="28" y="2" width="945" height="194" rx="8" fill="{palette["panel"]}" stroke="{palette["border"]}"/><path fill="{c["color6"]}" d="M28 2h945v40H28z"/><g font-family="monospace" font-weight="bold">'
  def label(x,y,v,c,size,align='middle'):
   return f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{size}" fill="{c}">{escape(str(v))}</text>'
- s+=label(45,29,'~/github/stats.monitor','#141727',17,'start')+label(940,29,'_ ×','#141727',17)
- for i,(v,k,c) in enumerate(zip(values,['Contributions','Current streak','Longest streak'],['#53efbe','#ff78ba','#ffcf62'])):
-  x=185+i*315;s+=label(x,101,v,c,38)+label(x,134,k,'#e6edf3',17)
- s+=label(500,175,note,'#afc4d1',14)+'</g></svg>'
+ text=palette['ink']
+ s+=label(45,29,'~/github/stats.monitor',text,17,'start')+label(940,29,'_ ×',text,17)
+ for i,(v,k,value_color) in enumerate(zip(values,['Contributions','Current streak','Longest streak'],[c['color1'],c['color2'],c['color4']])):
+  x=185+i*315;s+=label(x,101,v,value_color,38)+label(x,134,k,text,17)
+ s+=label(500,175,note,palette['colors']['color5'],14)+'</g></svg>'
  Path("assets/stats").mkdir(parents=True,exist_ok=True)
  Path('assets/stats/activity.svg').write_text(s)
 def count(days,end):
