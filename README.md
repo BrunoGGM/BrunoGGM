@@ -1,7 +1,5 @@
 <img src="assets/windows/menu.svg" width="100%" alt="BRUNO.OS   v1.3    /    BrunoGGM     ·     MX">
 
-<p align="right"><a href="themes/theme.md">Theme preview ↗</a></p>
-
 <table width="100%">
 <tr>
 <td width="40%" valign="top">
