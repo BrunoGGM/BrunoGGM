@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from theme import resolve_theme
+from theme import readable_text, resolve_theme
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +30,7 @@ BUTTONS = {
 
 def render_window(name, title, role, width, height, font_size, palette):
     baseline = 39 if height == 60 else 31
-    title_color = palette["text"]
+    title_color = readable_text(palette["colors"][role])
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" '
         f'viewBox="0 0 {width} {height}" width="{width}" height="{height}">\n'

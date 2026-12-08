@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from theme import resolve_theme
+from theme import readable_text, resolve_theme
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,42 +16,57 @@ def set_existing_param(url, name, value):
     return re.sub(pattern, lambda match: match.group(1) + value, url)
 
 
+def get_existing_param(url, name):
+    match = re.search(rf"(?:\?|&amp;|&){re.escape(name)}=([^&]*)", url)
+    if not match:
+        raise RuntimeError(f"Missing '{name}' parameter in stats URL")
+    return "#" + match.group(1).lstrip("#")
+
+
 def main():
     palette = resolve_theme()
     text = README.read_text(encoding="utf-8")
-    ring = palette["colors"]["color1"].lstrip("#")
-    fire = palette["colors"]["color2"].lstrip("#")
-    side = palette["colors"]["color4"].lstrip("#")
+    accents = palette["colors"]
 
     streak_pattern = r"https://streak-stats\.demolab\.com/\?[^\"\s<]+"
     text = re.sub(
         streak_pattern,
-        lambda match: _update_params(
-            match.group(0),
-            {
-                "ring": ring,
-                "fire": fire,
-                "currStreakNum": fire,
-                "sideNums": side,
-                "currStreakLabel": ring,
-            },
-        ),
+        lambda match: _update_streak_url(match.group(0), accents),
         text,
     )
 
     github_pattern = r"https://github-stats-extended\.vercel\.app/api(?:/[a-z-]+/?)?\?[^\"\s<]+"
     text = re.sub(
         github_pattern,
-        lambda match: _update_params(
-            match.group(0),
-            {
-                "title_color": side if "top-langs" in match.group(0) else ring,
-                "icon_color": fire,
-            },
-        ),
+        lambda match: _update_github_stats_url(match.group(0), accents),
         text,
     )
     README.write_text(text, encoding="utf-8")
+
+
+def _update_streak_url(url, colors):
+    background = get_existing_param(url, "background")
+    return _update_params(
+        url,
+        {
+            "ring": colors["color1"].lstrip("#"),
+            "fire": colors["color2"].lstrip("#"),
+            "currStreakNum": readable_text(background).lstrip("#"),
+            "sideNums": readable_text(background).lstrip("#"),
+            "currStreakLabel": readable_text(background).lstrip("#"),
+        },
+    )
+
+
+def _update_github_stats_url(url, colors):
+    background = get_existing_param(url, "bg_color")
+    return _update_params(
+        url,
+        {
+            "title_color": readable_text(background).lstrip("#"),
+            "icon_color": colors["color2"].lstrip("#"),
+        },
+    )
 
 
 def _update_params(url, values):

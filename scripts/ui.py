@@ -4,7 +4,7 @@ from pathlib import Path
 from html import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from theme import resolve_theme
+from theme import readable_text, resolve_theme
 
 icons = {
  'web':'<circle r="14"/><ellipse rx="6" ry="14"/><path d="M-14 0H14M-11 -8H11M-11 8H11"/>',
@@ -30,13 +30,14 @@ if not re.fullmatch('[a-z0-9_-]+',a.nombre) or not re.fullmatch('#[0-9a-fA-F]{6}
 btn=a.tipo=='button'
 width=260 if btn else (a.width or max(600,125+16*len(a.titulo)))
 title=escape(a.titulo)
-art=f'<g transform="translate(34 30)" fill="none" stroke="{palette["text"]}" stroke-width="3">{icons[a.icon]}</g>' if btn else f'<text x="{width-74}" y="39">_ ×</text>'
+icon_text=readable_text(color)
+art=f'<g transform="translate(34 30)" fill="none" stroke="{icon_text}" stroke-width="3">{icons[a.icon]}</g>' if btn else f'<text x="{width-74}" y="39">_ ×</text>'
 folder='buttons' if btn else 'windows'
 path=Path(f'assets/{folder}/{a.nombre}.svg')
 path.parent.mkdir(parents=True,exist_ok=True)
 svg=f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="68" viewBox="0 0 {width} 68">
 <title>{title}</title>
-<g font-family="monospace" font-weight="bold" font-size="23" fill="{palette['text']}">
+<g font-family="monospace" font-weight="bold" font-size="23" fill="{readable_text(color)}">
 <rect width="{width}" height="68" rx="7" fill="{palette['desk']}"/>
 <rect x="2" y="2" width="{width-4}" height="58" rx="5" fill="{color}" stroke="{palette['ink']}"/>
 {art}<text x="{63 if btn else 20}" y="39">{title}</text></g></svg>"""
@@ -51,7 +52,7 @@ if btn:
 <rect x="2" y="2" width="256" height="74" rx="14" fill="{palette['panel']}" stroke="{color}" stroke-width="3"/>
 <rect x="12" y="11" width="56" height="56" rx="10" fill="{color}"/>
 <g font-family="monospace" font-weight="bold">
-<g transform="translate(6 9)" fill="{palette['text']}">{art}</g>
+<g transform="translate(6 9)" fill="{icon_text}">{art}</g>
 <text x="80" y="40" font-size="{size}" fill="{palette['ink']}">{title}</text>
 </g>
 <path d="M81 55h32" stroke="{color}" stroke-width="5" stroke-linecap="round"/>

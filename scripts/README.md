@@ -10,7 +10,7 @@ Edita `config.json` y ejecuta:
 python3 scripts/generate_theme.py
 ```
 
-El comando valida `theme` y `variant`, carga `themes/themes.json` y regenera ventanas, botones, GIFs de iconos, la maqueta y las referencias cromáticas del README. Es determinista y puede ejecutarse varias veces.
+El comando valida `theme` y `variant`, carga `themes/themes.json` y regenera ventanas, botones, GIFs de iconos, la maqueta y las referencias cromáticas del README. El texto generado es negro o blanco según el fondo de cada ventana o tarjeta; los colores de acento de las paletas se conservan para elementos decorativos. Es determinista y puede ejecutarse varias veces.
 
 ## icon.py · animar un logotipo
 

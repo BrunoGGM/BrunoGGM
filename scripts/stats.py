@@ -2,7 +2,7 @@ import datetime as dt,json,os,sys,urllib.request as u
 from pathlib import Path
 from xml.sax.saxutils import escape
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from theme import resolve_theme
+from theme import readable_text, resolve_theme
 today=dt.datetime.now(dt.timezone.utc).date()
 def api(q):
  req=u.Request('https://api.github.com/graphql',json.dumps(dict(query=q)).encode(),{'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json'})
@@ -16,10 +16,13 @@ def render(values,note):
  def label(x,y,v,c,size,align='middle'):
   return f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{size}" fill="{c}">{escape(str(v))}</text>'
  text=palette['ink']
- s+=label(45,29,'~/github/stats.monitor',text,17,'start')+label(940,29,'_ ×',text,17)
- for i,(v,k,value_color) in enumerate(zip(values,['Contributions','Current streak','Longest streak'],[c['color1'],c['color2'],c['color4']])):
+ header_text=readable_text(c['color6'])
+ s+=label(45,29,'~/github/stats.monitor',header_text,17,'start')+label(940,29,'_ ×',header_text,17)
+ value_colors = [readable_text(palette['panel'])] * 3
+ for i,(v,k,value_color) in enumerate(zip(values,['Contributions','Current streak','Longest streak'],value_colors)):
   x=185+i*315;s+=label(x,101,v,value_color,38)+label(x,134,k,text,17)
- s+=label(500,175,note,palette['colors']['color5'],14)+'</g></svg>'
+ note_color=readable_text(palette['panel'])
+ s+=label(500,175,note,note_color,14)+'</g></svg>'
  Path("assets/stats").mkdir(parents=True,exist_ok=True)
  Path('assets/stats/activity.svg').write_text(s)
 def count(days,end):
