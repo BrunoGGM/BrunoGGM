@@ -29,7 +29,16 @@ python3 scripts/ui.py window lab "lab.txt" --color "#ff82c1"
 python3 scripts/ui.py button blog Blog --icon web --style dock
 ```
 
-Las barras y los botones se guardan en `assets/windows/` y `assets/buttons/`. Para una ventana administrada por el perfil, usa `config.json` y su fragmento en `content/`. Para un botón adicional, añade su imagen y enlace en `content/dock.md`. Los botones pueden usar los estilos `dock` y `classic`, y los iconos `web`, `linkedin`, `folder`, `pulse` y `terminal`. Usa `--force` si quieres reemplazar un recurso del mismo nombre.
+Las barras y los botones se guardan en `assets/windows/` y `assets/buttons/`. Para una ventana administrada por el perfil, usa `config.json` y su fragmento en `content/`. Para cambiar el dock del perfil, edita `windows.dock.buttons` en `config.json` y ejecuta `build_profile.py`. Los estilos `dock` y `classic` siguen disponibles para los botones antiguos. Usa `--force` si quieres reemplazar un recurso del mismo nombre.
+
+Para generar un botón independiente con la estética nueva:
+
+```sh
+python3 scripts/ui.py button blog Blog --icon web --color "#55C4C5" --style taskbar
+python3 scripts/ui.py button github-demo GitHub --icon github --style floating --no-show-label
+```
+
+Los estilos `floating` y `taskbar` también aceptan un SVG en `assets/dock/icons/` con `--icon`. Usa `--show-label` o `--no-show-label` para controlar el texto visible. En el README usa el SVG de salida dentro de un enlace con el destino deseado. [Ver la configuración del dock](../INSTALACION.md#personalizar-el-dock).
 
 ## Actualizar la tarjeta local
 

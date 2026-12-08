@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from dock import VARIANTS, icon_source
 from theme import ROOT, load_config
 
 ID = re.compile(r"[a-z][a-z0-9_-]{0,47}")
@@ -26,6 +27,39 @@ def line(value, field, limit, optional=False):
             or (not optional and not value.strip())):
         raise ValueError(f"{field} debe ser texto de una línea, de hasta {limit} caracteres")
     return value
+
+
+def validate_dock(dock, field):
+    object_fields(dock, field, {"type", "variant", "buttons"})
+    if dock.get("variant") not in VARIANTS:
+        raise ValueError(f"{field}.variant debe ser floating o taskbar")
+    buttons = dock.get("buttons")
+    if not isinstance(buttons, list) or not buttons:
+        raise ValueError(f"{field}.buttons debe incluir al menos un botón")
+    seen = set()
+    for index, button in enumerate(buttons):
+        key = f"{field}.buttons[{index}]"
+        object_fields(button, key, {"id", "label", "icon", "href", "color", "show_label"})
+        button_id = line(button.get("id"), f"{key}.id", 48)
+        if not ID.fullmatch(button_id) or button_id in seen:
+            raise ValueError(f"{key}.id debe ser válido y único en el dock")
+        seen.add(button_id)
+        line(button.get("label"), f"{key}.label", 50)
+        icon = line(button.get("icon"), f"{key}.icon", 250)
+        try:
+            icon_source(icon)
+        except ValueError as exc:
+            raise ValueError(f"{key}.icon: {exc}") from exc
+        href = line(button.get("href"), f"{key}.href", 2048)
+        parsed = urlsplit(href)
+        if (parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username is not None
+                or any(char.isspace() for char in href)):
+            raise ValueError(f"{key}.href debe ser una URL HTTP(S)")
+        color = line(button.get("color", "color1"), f"{key}.color", 10)
+        if color not in COLOR_ROLES | {"neutral"} and not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+            raise ValueError(f"{key}.color debe ser neutral, un rol del tema o #RRGGBB")
+        if "show_label" in button and not isinstance(button["show_label"], bool):
+            raise ValueError(f"{key}.show_label debe ser true o false")
 
 
 def read_profile():
@@ -59,11 +93,21 @@ def read_profile():
     for key, value in window_overrides.items():
         if not ID.fullmatch(key):
             raise ValueError(f"ID de ventana inválido: {key!r}")
-        values = object_fields(value, f"windows.{key}", {"title", "content", "color"})
-        windows[key] = windows.get(key, {}) | values
+        values = object_fields(value, f"windows.{key}")
+        existing = windows.get(key, {})
+        selected_type = values.get("type", existing.get("type", "window"))
+        if existing.get("type", "window") != selected_type:
+            existing = {}
+        windows[key] = existing | values | {"type": selected_type}
     content_root = (ROOT / "content").resolve()
     for key, window in windows.items():
         field = f"windows.{key}"
+        if window.get("type") == "dock":
+            validate_dock(window, field)
+            continue
+        if window.get("type", "window") != "window":
+            raise ValueError(f"{field}.type debe ser window o dock")
+        object_fields(window, field, {"type", "title", "content", "color"})
         line(window.get("title"), f"{field}.title", 180)
         color = line(window.get("color", "color1"), f"{field}.color", 10)
         if color not in COLOR_ROLES:

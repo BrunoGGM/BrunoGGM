@@ -8,6 +8,7 @@ on:
       - 'templates/**'
       - themes/themes.json
       - 'assets/icons/**'
+      - 'assets/dock/icons/**'
       - 'scripts/**'
       - requirements.txt
       - .github/workflows/theme.yml

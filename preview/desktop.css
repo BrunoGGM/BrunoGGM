@@ -10,4 +10,6 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 pre,code,summary{font-family:ui-monospace,monospace;color:var(--mint)}
 pre{white-space:pre-wrap;font-size:clamp(14px,1.6vw,18px)}
 summary{cursor:pointer}p{padding-inline:6px}
+.bruno-dock{display:flex;justify-content:center}
+.bruno-dock a{min-width:0;flex:0 1 auto}
 @media(max-width:740px){table,tbody,tr,td{display:block;width:100%}td{margin-bottom:18px}main{padding:10px}}

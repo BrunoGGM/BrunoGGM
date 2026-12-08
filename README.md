@@ -107,11 +107,4 @@ const BRUNO = {
 </p>
 </details>
 
-<img src="assets/windows/dock.svg" width="100%" alt="BRUNO.OS    /    shortcuts">
-
-<p align="center">
-<a href="https://soybru.no/"><img src="assets/buttons/web.svg" width="160" height="48" alt="Website"></a>
-<a href="https://www.linkedin.com/in/brunoggm/"><img src="assets/buttons/linkedin.svg" width="160" height="48" alt="LinkedIn"></a>
-<a href="https://github.com/BrunoGGM?tab=repositories"><img src="assets/buttons/repos.svg" width="160" height="48" alt="Repositories"></a>
-<a href="https://github.com/BrunoGGM?tab=overview"><img src="assets/buttons/activity.svg" width="160" height="48" alt="Activity"></a>
-</p>
+<p class="bruno-dock" align="center"><a href="https://github.com/BrunoGGM"><img src="assets/buttons/dock/github.svg" width="56" height="67" alt="GitHub" title="GitHub"></a><a href="https://soybru.no/"><img src="assets/buttons/dock/website.svg" width="56" height="67" alt="Website" title="Website"></a><a href="https://www.linkedin.com/in/brunoggm/"><img src="assets/buttons/dock/linkedin.svg" width="56" height="67" alt="LinkedIn" title="LinkedIn"></a><a href="https://github.com/BrunoGGM?tab=repositories"><img src="assets/buttons/dock/repos.svg" width="56" height="67" alt="Repos" title="Repos"></a><a href="https://github.com/BrunoGGM?tab=overview"><img src="assets/buttons/dock/activity.svg" width="56" height="67" alt="Activity" title="Activity"></a></p>

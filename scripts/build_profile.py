@@ -11,6 +11,7 @@ import sys
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
+from dock import render_dock
 from generate_theme import BUTTONS, desktop_css, window_svg
 from preview import MARKDOWN, preview_html
 from profile_config import read_profile
@@ -35,22 +36,12 @@ def fill(template, values, origin):
     return TOKEN.sub(substitute, template)
 
 
-def button_link(url, button, label):
-    return (
-        f'<a href="{escape(url)}"><img src="assets/buttons/{button}.svg" '
-        f'width="160" height="48" alt="{label}"></a>\n'
-        if url else ""
-    )
-
-
 def content_values(profile, stats):
     values = {key: escape(value) for key, value in profile.items()}
     values["website_about"] = (
         f'<p align="center"><a href="{values["website"]}">{values["website_label"]} ↗</a></p>'
         if profile["website"] else ""
     )
-    values["website_button"] = button_link(profile["website"], "web", "Website")
-    values["linkedin_button"] = button_link(profile["linkedin"], "linkedin", "LinkedIn")
     login = profile["github"]
     calendar = f"https://github.com/{login}?tab=overview"
     card = Path("assets/stats/activity.svg")
@@ -71,7 +62,7 @@ def render_profile(settings, palette):
     profile = settings["profile"]
     values = content_values(profile, settings["stats"])
     rows = []
-    generated_windows = {}
+    section_assets = {}
     stock_windows = json.loads(read("templates/defaults.json"))["windows"]
     for row in settings["layout"]:
         keys = row["windows"]
@@ -80,22 +71,28 @@ def render_profile(settings, palette):
         panels = []
         for key, width in zip(keys, widths):
             window = settings["windows"][key]
-            title = fill(window["title"], profile, f"windows.{key}.title")
-            path = Path(f"assets/windows/{key}.svg")
-            generated_windows[path] = window_svg(
-                title, palette["colors"][window.get("color", "color1")],
-                max(240, width * 10) if columns else 1000,
-                48 if columns else 60,
-            )
-            section = f'<img src="{path.as_posix()}" width="100%" alt="{escape(title)}">'
-            if source := window.get("content"):
-                content = fill(read(source), values, source).strip("\n")
-                if content:
-                    stock = source == stock_windows.get(key, {}).get("content")
-                    if columns and not stock:
-                        content = MARKDOWN.render(content).rstrip("\n")
-                    separator = "\n" if columns and content.startswith("<") else "\n\n"
-                    section += separator + content
+            if window.get("type") == "dock":
+                section, buttons = render_dock(
+                    key, window["variant"], window["buttons"], palette, width_percent=width
+                )
+                section_assets.update(buttons)
+            else:
+                title = fill(window["title"], profile, f"windows.{key}.title")
+                path = Path(f"assets/windows/{key}.svg")
+                section_assets[path] = window_svg(
+                    title, palette["colors"][window.get("color", "color1")],
+                    max(240, width * 10) if columns else 1000,
+                    48 if columns else 60,
+                )
+                section = f'<img src="{path.as_posix()}" width="100%" alt="{escape(title)}">'
+                if source := window.get("content"):
+                    content = fill(read(source), values, source).strip("\n")
+                    if content:
+                        stock = source == stock_windows.get(key, {}).get("content")
+                        if columns and not stock:
+                            content = MARKDOWN.render(content).rstrip("\n")
+                        separator = "\n" if columns and content.startswith("<") else "\n\n"
+                        section += separator + content
             panels.append(f'<td width="{width}%" valign="top">\n{section}\n</td>' if columns else section)
 
         if columns:
@@ -103,7 +100,7 @@ def render_profile(settings, palette):
         else:
             rows.append(panels[0])
 
-    return apply_theme("\n\n".join(rows) + "\n", palette), generated_windows
+    return apply_theme("\n\n".join(rows) + "\n", palette), section_assets
 
 
 class References(HTMLParser):
@@ -187,12 +184,12 @@ def write_if_changed(relative, data):
 def build(check=False, readme_only=False):
     settings = read_profile()
     palette = resolve_theme()
-    readme, windows = render_profile(settings, palette)
+    readme, section_assets = render_profile(settings, palette)
     preview = preview_html(readme, settings["profile"]["brand"])
     docs = {Path("README.md"): readme, Path("preview/index.html"): preview}
     entries = list(icon_inputs(palette))
     planned = {
-        *windows, Path("preview/desktop.css"),
+        *section_assets, Path("preview/desktop.css"),
         *(Path(f"assets/buttons/{name}.svg") for name in BUTTONS),
         *(target for _, _, target, _ in entries),
     } if not readme_only else set()
@@ -207,7 +204,7 @@ def build(check=False, readme_only=False):
         with TemporaryDirectory() as directory:
             work = Path(directory)
             generate_assets(work, palette, entries, read_manifest())
-            outputs.update({p: svg.encode() for p, svg in windows.items()})
+            outputs.update({p: svg.encode() for p, svg in section_assets.items()})
             outputs[Path("preview/desktop.css")] = desktop_css(palette).encode()
             for path in work.rglob("*.svg"):
                 outputs[path.relative_to(work)] = path.read_bytes()

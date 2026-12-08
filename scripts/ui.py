@@ -4,6 +4,7 @@ from pathlib import Path
 from html import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dock import VARIANTS, render_button
 from theme import readable_text, resolve_theme
 
 icons = {
@@ -18,12 +19,37 @@ p.add_argument('tipo',choices=['window','button'])
 p.add_argument('nombre')
 p.add_argument('titulo')
 p.add_argument('--color',help='Color explícito; por defecto usa el tema activo')
-p.add_argument('--icon',choices=icons,default='terminal')
+p.add_argument('--icon',default='terminal',help='Icono incluido o SVG en assets/dock/icons/')
 p.add_argument('--force',action='store_true')
-p.add_argument('--style',choices=['dock','classic'],default='dock',help='Estilo del botón')
+p.add_argument('--style',choices=['dock','classic',*VARIANTS],default='dock',help='Estilo del botón')
 p.add_argument('--width',type=int,help='Ancho del SVG de ventana')
+p.add_argument('--show-label',action=argparse.BooleanOptionalAction,help='Mostrar la etiqueta en floating o taskbar')
 a=p.parse_args()
 palette=resolve_theme()
+if a.style in VARIANTS:
+    if a.tipo != 'button' or not re.fullmatch(r'[a-z][a-z0-9_-]{0,47}', a.nombre):
+        p.error('Usa button y un nombre sencillo para floating o taskbar')
+    if not a.titulo.strip() or len(a.titulo) > 50 or any(ord(char) < 32 for char in a.titulo):
+        p.error('Usa una etiqueta de una línea de hasta 50 caracteres')
+    if a.color and a.color not in {*palette["colors"], "neutral"} and not re.fullmatch(r'#[0-9a-fA-F]{6}', a.color):
+        p.error('El color debe ser neutral, un rol del tema o #RRGGBB')
+    button = {"icon": a.icon, "label": a.titulo}
+    if a.color:
+        button["color"] = a.color
+    if a.show_label is not None:
+        button["show_label"] = a.show_label
+    try:
+        svg = render_button(button, a.style, palette)
+        path = Path("assets/buttons") / f"{a.nombre}.svg"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w" if a.force else "x", encoding="utf-8") as output:
+            output.write(svg)
+    except (ValueError, OSError) as exc:
+        p.error(str(exc))
+    print(f'<img src="{path.as_posix()}" alt="{escape(a.titulo)}">')
+    sys.exit(0)
+if a.icon not in icons:
+    p.error('Para dock y classic usa web, linkedin, folder, pulse o terminal')
 color=a.color or palette['mint']
 if not re.fullmatch('[a-z0-9_-]+',a.nombre) or not re.fullmatch('#[0-9a-fA-F]{6}',color):
     p.error('Usa un nombre sencillo y un color #RRGGBB')

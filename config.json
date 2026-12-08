@@ -11,42 +11,86 @@
   "windows": {
     "menu": {
       "title": "{{brand}}   v1.3    /    {{github}}     ·     MX",
-      "color": "color1"
+      "color": "color1",
+      "type": "window"
     },
     "about": {
       "title": "about_me.gif",
       "color": "color2",
-      "content": "content/about.md"
+      "content": "content/about.md",
+      "type": "window"
     },
     "profile": {
       "title": "~/bruno/profile.ts",
       "color": "color3",
-      "content": "content/profile.md"
+      "content": "content/profile.md",
+      "type": "window"
     },
     "me": {
       "title": "~/bruno/me.txt",
       "color": "color4",
-      "content": "content/me.md"
+      "content": "content/me.md",
+      "type": "window"
     },
     "tools": {
       "title": "~/toolbox",
       "color": "color5",
-      "content": "content/tools.md"
+      "content": "content/tools.md",
+      "type": "window"
     },
     "log": {
       "title": "open_source.log",
       "color": "color6",
-      "content": "content/open_source.md"
+      "content": "content/open_source.md",
+      "type": "window"
     },
     "stats": {
       "title": "~/github/stats.monitor",
       "color": "color1",
-      "content": "content/stats.md"
+      "content": "content/stats.md",
+      "type": "window"
     },
     "dock": {
-      "title": "{{brand}}    /    shortcuts",
-      "color": "color2",
-      "content": "content/dock.md"
+      "type": "dock",
+      "variant": "floating",
+      "buttons": [
+        {
+          "id": "github",
+          "label": "GitHub",
+          "icon": "github",
+          "href": "https://github.com/BrunoGGM",
+          "color": "neutral",
+          "show_label": false
+        },
+        {
+          "id": "website",
+          "label": "Website",
+          "icon": "web",
+          "href": "https://soybru.no/",
+          "color": "color1"
+        },
+        {
+          "id": "linkedin",
+          "label": "LinkedIn",
+          "icon": "linkedin",
+          "href": "https://www.linkedin.com/in/brunoggm/",
+          "color": "color5"
+        },
+        {
+          "id": "repos",
+          "label": "Repos",
+          "icon": "folder",
+          "href": "https://github.com/BrunoGGM?tab=repositories",
+          "color": "color4"
+        },
+        {
+          "id": "activity",
+          "label": "Activity",
+          "icon": "pulse",
+          "href": "https://github.com/BrunoGGM?tab=overview",
+          "color": "color2"
+        }
+      ]
     }
   },
   "layout": [

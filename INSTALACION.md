@@ -10,6 +10,7 @@
 | Presentación, bloque TypeScript y texto de `me.txt` | `content/about.md`, `content/profile.md` y `content/me.md` |
 | Contribuciones | `content/open_source.md` |
 | Orden de los GIF del inventario | `content/tools.md` |
+| Dock, iconos y destinos | `windows.dock` en `config.json` |
 | Una animación original | `assets/gif/`. Para generar un icono a partir de su fuente SVG, usa `assets/icons/`. |
 | Tema y variante | `theme` y `variant` en `config.json` |
 
@@ -33,7 +34,7 @@ La identidad, las ventanas y el orden ya están definidos en `config.json`. Para
 }
 ```
 
-Escribe el usuario de GitHub sin `@` ni enlace. El usuario alimenta el encabezado, los accesos, las tarjetas externas y el generador opcional de estadísticas. Si omites un campo, se usa el valor predeterminado del proyecto. Al personalizar una copia, fija los enlaces de contacto con tus URL o déjalos como cadenas vacías para ocultarlos. Puedes indicar `first_name` si usas un nombre compuesto y `website_label` para personalizar la etiqueta de tu web.
+Escribe el usuario de GitHub sin `@` ni enlace. El usuario alimenta el encabezado, las tarjetas externas y el generador opcional de estadísticas. Los enlaces del dock se editan directamente en `windows.dock.buttons`. Si omites un campo, se usa el valor predeterminado del proyecto. Al personalizar una copia, fija los enlaces de contacto con tus URL o déjalos como cadenas vacías para ocultarlos. Puedes indicar `first_name` si usas un nombre compuesto y `website_label` para personalizar la etiqueta de tu web.
 
 Revisa los textos de `content/` y reemplaza la experiencia, la ubicación, las contribuciones y otros datos personales por los tuyos. Cambiar el usuario de GitHub actualiza los enlaces del perfil, pero los enlaces a proyectos o PR se editan en los fragmentos.
 
@@ -52,6 +53,30 @@ Para añadir una ventana, crea `content/projects.md`, añade esta entrada dentro
 ```
 
 El ID también determina el archivo generado `assets/windows/projects.svg`. Puedes modificar el título sin renombrar archivos. El contenido de una ventana se guarda en un `.md` de `content/`. Los títulos pueden usar `{{brand}}`, `{{name}}` y `{{github}}` para reutilizar los valores del perfil.
+
+### Personalizar el dock
+
+Las entradas de `windows` pueden tener `type: "window"` o `type: "dock"`. Las ventanas normales usan título y archivo de contenido. El dock se define por completo en `config.json` y se coloca en `layout` por su ID.
+
+- Usa `windows.dock.variant: "floating"` para la bandeja compacta con puntos debajo de los iconos. Las etiquetas se ocultan por defecto.
+- Usa `"taskbar"` para la barra retro. Las etiquetas se muestran por defecto. El botón de GitHub conserva `"show_label": false` para mostrar solo el icono.
+- Reordena `buttons` para mover los accesos. Usa un ID distinto para cada uno. `label` da un nombre al enlace incluso cuando el texto está oculto.
+- Pega una URL HTTP(S) en `href`. Se usa tal cual y puedes apuntarla al sitio que quieras. Si cambias tu usuario de GitHub, actualiza también los enlaces de los botones que apunten a tu perfil.
+- Usa un icono incluido (`github`, `web`, `linkedin`, `folder`, `pulse` o `terminal`), o guarda un SVG autónomo en `assets/dock/icons/` y pega su ruta en `icon`. El color del botón acepta `neutral`, un rol del tema como `color1` o un hexadecimal. Tu SVG conserva sus propios colores.
+
+Por ejemplo, después de guardar el archivo `assets/dock/icons/blog.svg`, añade esta entrada a `windows.dock.buttons`:
+
+```json
+{
+  "id": "blog",
+  "label": "Blog",
+  "icon": "assets/dock/icons/blog.svg",
+  "color": "#55C4C5",
+  "href": "https://example.com/blog"
+}
+```
+
+Ejecuta el generador para actualizar los SVG de los botones, el README y la vista previa. Cada acceso funciona como un enlace independiente.
 
 ### Generar y revisar antes de publicar
 

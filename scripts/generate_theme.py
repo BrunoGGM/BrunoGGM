@@ -48,6 +48,8 @@ def desktop_css(palette):
         "pre,code,summary{font-family:ui-monospace,monospace;color:var(--mint)}\n"
         "pre{white-space:pre-wrap;font-size:clamp(14px,1.6vw,18px)}\n"
         "summary{cursor:pointer}p{padding-inline:6px}\n"
+        ".bruno-dock{display:flex;justify-content:center}\n"
+        ".bruno-dock a{min-width:0;flex:0 1 auto}\n"
         "@media(max-width:740px){table,tbody,tr,td{display:block;width:100%}td{margin-bottom:18px}main{padding:10px}}\n"
     )
 
