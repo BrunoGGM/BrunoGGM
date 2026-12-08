@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="68" viewBox="0 0 400 68">
 <title>~/bruno/profile.ts</title>
 <g font-family="monospace" font-weight="bold" font-size="23" fill="#000000">
-<rect width="400" height="68" rx="7" fill="#16131B"/>
-<rect x="2" y="2" width="396" height="58" rx="5" fill="#83C8B5" stroke="#FFFFFF"/>
+<rect width="400" height="68" rx="7" fill="#040608"/>
+<rect x="2" y="2" width="396" height="58" rx="5" fill="#D3D9D5" stroke="#FFFFFF"/>
 <text x="326" y="39">_ ×</text><text x="20" y="39">~/bruno/profile.ts</text></g></svg>
