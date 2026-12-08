@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ viewBox="0 0 360 390" width="360" height="390"
+ role="img">
+<title>ukiyoNight theme preview</title>
+<rect width="100%" height="100%" rx="12" fill="#111827"/>
+<text x="18" y="28" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="18" font-weight="700">ukiyoNight</text>
+<text x="18" y="44" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12">light</text>
+<rect x="18" y="54" width="106" height="38" rx="7" fill="#2E4A7D"/><text x="71" y="68" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">color1</text><text x="71" y="83" text-anchor="middle" fill="#FFFFFF" font-size="8">#2E4A7D</text>
+<rect x="130" y="54" width="106" height="38" rx="7" fill="#D44D3B"/><text x="183" y="68" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color2</text><text x="183" y="83" text-anchor="middle" fill="#000000" font-size="8">#D44D3B</text>
+<rect x="242" y="54" width="106" height="38" rx="7" fill="#E3DAC9"/><text x="295" y="68" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color3</text><text x="295" y="83" text-anchor="middle" fill="#000000" font-size="8">#E3DAC9</text>
+<rect x="18" y="98" width="106" height="38" rx="7" fill="#3D6B58"/><text x="71" y="112" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">color4</text><text x="71" y="127" text-anchor="middle" fill="#FFFFFF" font-size="8">#3D6B58</text>
+<rect x="130" y="98" width="106" height="38" rx="7" fill="#CFA34E"/><text x="183" y="112" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color5</text><text x="183" y="127" text-anchor="middle" fill="#000000" font-size="8">#CFA34E</text>
+<rect x="242" y="98" width="106" height="38" rx="7" fill="#2B2D30"/><text x="295" y="112" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">color6</text><text x="295" y="127" text-anchor="middle" fill="#FFFFFF" font-size="8">#2B2D30</text>
+<text x="18" y="156" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12">muted</text>
+<rect x="18" y="166" width="106" height="38" rx="7" fill="#283E66"/><text x="71" y="180" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">color1</text><text x="71" y="195" text-anchor="middle" fill="#FFFFFF" font-size="8">#283E66</text>
+<rect x="130" y="166" width="106" height="38" rx="7" fill="#A84032"/><text x="183" y="180" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">color2</text><text x="183" y="195" text-anchor="middle" fill="#FFFFFF" font-size="8">#A84032</text>
+<rect x="242" y="166" width="106" height="38" rx="7" fill="#B5ADA0"/><text x="295" y="180" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color3</text><text x="295" y="195" text-anchor="middle" fill="#000000" font-size="8">#B5ADA0</text>
+<rect x="18" y="210" width="106" height="38" rx="7" fill="#345748"/><text x="71" y="224" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">color4</text><text x="71" y="239" text-anchor="middle" fill="#FFFFFF" font-size="8">#345748</text>
+<rect x="130" y="210" width="106" height="38" rx="7" fill="#A68341"/><text x="183" y="224" text-anchor="middle" fill="#000000" font-size="9" font-weight="700">color5</text><text x="183" y="239" text-anchor="middle" fill="#000000" font-size="8">#A68341</text>
+<rect x="242" y="210" width="106" height="38" rx="7" fill="#232529"/><text x="295" y="224" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">color6</text><text x="295" y="239" text-anchor="middle" fill="#FFFFFF" font-size="8">#232529</text>
+<text x="18" y="268" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12">outlined</text>
+<rect x="18" y="278" width="106" height="38" rx="7" fill="#121D30" stroke="#5A85D6" stroke-width="2"/><text x="71" y="292" text-anchor="middle" fill="#5A85D6" font-size="9" font-weight="700">color1</text><text x="71" y="307" text-anchor="middle" fill="#FFFFFF" font-size="8">#5A85D6</text>
+<rect x="130" y="278" width="106" height="38" rx="7" fill="#2E1310" stroke="#EB6554" stroke-width="2"/><text x="183" y="292" text-anchor="middle" fill="#EB6554" font-size="9" font-weight="700">color2</text><text x="183" y="307" text-anchor="middle" fill="#FFFFFF" font-size="8">#EB6554</text>
+<rect x="242" y="278" width="106" height="38" rx="7" fill="#262420" stroke="#E3DAC9" stroke-width="2"/><text x="295" y="292" text-anchor="middle" fill="#E3DAC9" font-size="9" font-weight="700">color3</text><text x="295" y="307" text-anchor="middle" fill="#FFFFFF" font-size="8">#E3DAC9</text>
+<rect x="18" y="322" width="106" height="38" rx="7" fill="#11211B" stroke="#57967C" stroke-width="2"/><text x="71" y="336" text-anchor="middle" fill="#57967C" font-size="9" font-weight="700">color4</text><text x="71" y="351" text-anchor="middle" fill="#FFFFFF" font-size="8">#57967C</text>
+<rect x="130" y="322" width="106" height="38" rx="7" fill="#292010" stroke="#E0B45E" stroke-width="2"/><text x="183" y="336" text-anchor="middle" fill="#E0B45E" font-size="9" font-weight="700">color5</text><text x="183" y="351" text-anchor="middle" fill="#FFFFFF" font-size="8">#E0B45E</text>
+<rect x="242" y="322" width="106" height="38" rx="7" fill="#18191C" stroke="#949BA3" stroke-width="2"/><text x="295" y="336" text-anchor="middle" fill="#949BA3" font-size="9" font-weight="700">color6</text><text x="295" y="351" text-anchor="middle" fill="#FFFFFF" font-size="8">#949BA3</text>
+</svg>

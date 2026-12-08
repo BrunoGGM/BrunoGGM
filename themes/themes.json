@@ -440,5 +440,181 @@
       "color5": { "background": "#211F1D", "accent": "#BEB8AC" },
       "color6": { "background": "#161A1E", "accent": "#909292" }
     }
+  },
+  "tropicalSunset": {
+    "light": {
+      "color1": "#C9349B",
+      "color2": "#F36A78",
+      "color3": "#FF9B55",
+      "color4": "#FFB458",
+      "color5": "#7B208F",
+      "color6": "#3B146B"
+    },
+    "muted": {
+      "color1": "#9E2B7A",
+      "color2": "#C25560",
+      "color3": "#CC7C45",
+      "color4": "#CC9047",
+      "color5": "#611A70",
+      "color6": "#2F1054"
+    },
+    "outlined": {
+      "color1": {
+        "background": "#2B0E22",
+        "accent": "#E052B3"
+      },
+      "color2": {
+        "background": "#2E1518",
+        "accent": "#F57D8A"
+      },
+      "color3": {
+        "background": "#2E1D11",
+        "accent": "#FFA86B"
+      },
+      "color4": {
+        "background": "#2E2212",
+        "accent": "#FFC170"
+      },
+      "color5": {
+        "background": "#1F0B24",
+        "accent": "#9D3BB3"
+      },
+      "color6": {
+        "background": "#150924",
+        "accent": "#6D3BA8"
+      }
+    }
+  },
+  "classicMeadow": {
+    "light": {
+      "color1": "#245EDB",
+      "color2": "#4FA832",
+      "color3": "#E85026",
+      "color4": "#F2B824",
+      "color5": "#D4DFEB",
+      "color6": "#1A428A"
+    },
+    "muted": {
+      "color1": "#2A52A8",
+      "color2": "#468732",
+      "color3": "#BA492A",
+      "color4": "#C49727",
+      "color5": "#9AA8B8",
+      "color6": "#1B386E"
+    },
+    "outlined": {
+      "color1": {
+        "background": "#101D38",
+        "accent": "#4D88FF"
+      },
+      "color2": {
+        "background": "#132910",
+        "accent": "#66C746"
+      },
+      "color3": {
+        "background": "#2E150E",
+        "accent": "#F26B44"
+      },
+      "color4": {
+        "background": "#2B220B",
+        "accent": "#F5C342"
+      },
+      "color5": {
+        "background": "#1C2229",
+        "accent": "#DCE6F2"
+      },
+      "color6": {
+        "background": "#0E1729",
+        "accent": "#3B6FD4"
+      }
+    }
+  },
+  "diverWatch": {
+    "light": {
+      "color1": "#1B3B5F",
+      "color2": "#C2CBD4",
+      "color3": "#E6DFC5",
+      "color4": "#8A96A3",
+      "color5": "#4F6E8C",
+      "color6": "#D94436"
+    },
+    "muted": {
+      "color1": "#213B57",
+      "color2": "#8E98A3",
+      "color3": "#B8B19A",
+      "color4": "#69737D",
+      "color5": "#415970",
+      "color6": "#AD3A2F"
+    },
+    "outlined": {
+      "color1": {
+        "background": "#101F33",
+        "accent": "#4D82BD"
+      },
+      "color2": {
+        "background": "#1D2126",
+        "accent": "#C7D0D9"
+      },
+      "color3": {
+        "background": "#26241B",
+        "accent": "#E6DFC5"
+      },
+      "color4": {
+        "background": "#181C20",
+        "accent": "#909CA8"
+      },
+      "color5": {
+        "background": "#141D26",
+        "accent": "#6A8EB0"
+      },
+      "color6": {
+        "background": "#2B1311",
+        "accent": "#E85A4D"
+      }
+    }
+  },
+  "ukiyoNight": {
+    "light": {
+      "color1": "#2E4A7D",
+      "color2": "#D44D3B",
+      "color3": "#E3DAC9",
+      "color4": "#3D6B58",
+      "color5": "#CFA34E",
+      "color6": "#2B2D30"
+    },
+    "muted": {
+      "color1": "#283E66",
+      "color2": "#A84032",
+      "color3": "#B5ADA0",
+      "color4": "#345748",
+      "color5": "#A68341",
+      "color6": "#232529"
+    },
+    "outlined": {
+      "color1": {
+        "background": "#121D30",
+        "accent": "#5A85D6"
+      },
+      "color2": {
+        "background": "#2E1310",
+        "accent": "#EB6554"
+      },
+      "color3": {
+        "background": "#262420",
+        "accent": "#E3DAC9"
+      },
+      "color4": {
+        "background": "#11211B",
+        "accent": "#57967C"
+      },
+      "color5": {
+        "background": "#292010",
+        "accent": "#E0B45E"
+      },
+      "color6": {
+        "background": "#18191C",
+        "accent": "#949BA3"
+      }
+    }
   }
 }

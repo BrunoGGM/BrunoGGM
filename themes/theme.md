@@ -97,5 +97,27 @@ Cada tema incluye las variantes `light`, `muted` y `outlined`. Las variantes out
 <td width="50%" align="center" valign="top">
 <img src="../assets/themes/runesAsh.svg" alt="runesAsh theme preview" width="360">
 </td>
+<td width="50%" align="center" valign="top">
+<img src="../assets/themes/tropicalSunset.svg" alt="tropicalSunset theme preview" width="360">
+</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<img src="../assets/themes/classicMeadow.svg" alt="classicMeadow theme preview" width="360">
+</td>
+<td width="50%" align="center" valign="top">
+<img src="../assets/themes/diverWatch.svg" alt="diverWatch theme preview" width="360">
+</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<img src="../assets/themes/ukiyoNight.svg" alt="ukiyoNight theme preview" width="360">
+</td>
 </tr>
 </table>
