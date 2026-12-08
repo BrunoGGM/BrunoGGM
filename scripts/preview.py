@@ -15,7 +15,7 @@ MARKDOWN = MarkdownIt("commonmark", {"html": True}).enable("table")
 def preview_html(readme, brand):
     body = MARKDOWN.render(readme)
     body = re.sub(
-        r'(?P<attr>src|href)="(?P<path>(?:assets|docs|themes|content)/[^"]+)"',
+        r'(?P<attr>src|srcset|href)="(?P<path>(?:assets|docs|themes|content)/[^"]+)"',
         r'\g<attr>="../\g<path>"',
         body,
     )

@@ -10,6 +10,12 @@ from theme import ROOT, blend, readable_text
 SVG = "http://www.w3.org/2000/svg"
 VARIANTS = ("floating", "taskbar")
 SIZES = {"small": 0.83, "medium": 1.0, "large": 1.35}
+TASKBAR_SIZES = {**SIZES, "medium": 1.15, "large": 1.70}
+TASKBAR_WIDTHS = ((700, 280), (1050, 400))
+
+
+def size_scale(variant, size):
+    return (TASKBAR_SIZES if variant == "taskbar" else SIZES)[size]
 GLYPHS = {
     "web": '<circle r="14"/><ellipse rx="6" ry="14"/><path d="M-14 0H14M-11 -8H11M-11 8H11"/>',
     "linkedin": (
@@ -94,7 +100,7 @@ def button_dimensions(button, variant):
     return (max(60, 34 + 7 * len(button["label"])) if show_label else 46), 42, show_label
 
 
-def render_button(button, variant, palette, *, size="medium", first=True, last=True):
+def render_button(button, variant, palette, *, size="medium", first=True, last=True, viewport=None):
     width, height, show_label = button_dimensions(button, variant)
     tone = button.get("color", "neutral" if button["icon"] == "github" else "color1")
     surface = palette["panel"]
@@ -167,9 +173,10 @@ def render_button(button, variant, palette, *, size="medium", first=True, last=T
         )
         art = frame + glyph + label_markup + divider + custom_accent + indicator
 
-    scale = SIZES[size]
+    scale = size_scale(variant, size)
+    display_width, display_height = viewport or (round(width * scale), round(height * scale))
     return (
-        f'<svg xmlns="{SVG}" width="{round(width * scale)}" height="{round(height * scale)}" '
+        f'<svg xmlns="{SVG}" width="{display_width}" height="{display_height}" '
         f'viewBox="0 0 {width} {height}">'
         f'<title>{label}</title>{tray}'
         f'<g fill="{ink}" font-family="monospace" font-weight="bold">{art}</g></svg>\n'
@@ -181,18 +188,37 @@ def render_dock(key, variant, buttons: Sequence[dict], palette, *, size="medium"
     links = []
     max_width = (300 if variant == "floating" else 350) * width_percent / 100
     native_width = sum(button_dimensions(button, variant)[0] for button in buttons)
-    scale = SIZES[size] * min(1, max_width / native_width)
+    scale = size_scale(variant, size) * min(1, max_width / native_width)
+    display_width = native_width * scale
+    breakpoints = (
+        [(screen, limit) for screen, limit in TASKBAR_WIDTHS if display_width > limit]
+        if variant == "taskbar" else []
+    )
     for index, button in enumerate(buttons):
         path = Path(f'assets/buttons/{key}/{button["id"]}.svg')
         width, height, _ = button_dimensions(button, variant)
+        position = {"first": index == 0, "last": index == len(buttons) - 1}
+
+        def dimensions(factor):
+            return max(1, round(width * factor)), max(1, round(height * factor))
+
+        box = dimensions(scale)
         assets[path] = render_button(
-            button, variant, palette, size=size, first=index == 0, last=index == len(buttons) - 1
+            button, variant, palette, size=size, viewport=box if breakpoints else None, **position
         )
+        sources = []
+        for screen, limit in breakpoints:
+            compact = path.with_name(f"{path.stem}-max{screen}.svg")
+            assets[compact] = render_button(
+                button, variant, palette, size=size, viewport=dimensions(limit / native_width), **position
+            )
+            sources.append(f'<source media="(max-width: {screen}px)" srcset="{compact.as_posix()}">')
         href = escape(button["href"])
         label = escape(button["label"])
         accessible_label = f"{label} (active)" if button.get("active", False) else label
-        links.append(
-            f'<a href="{href}"><img src="{path.as_posix()}" width="{max(1, round(width * scale))}" '
-            f'height="{max(1, round(height * scale))}" alt="{accessible_label}" title="{label}"></a>'
-        )
+        dimensions_attr = "" if sources else f' width="{box[0]}" height="{box[1]}"'
+        img = f'<img src="{path.as_posix()}"{dimensions_attr} alt="{accessible_label}" title="{label}">'
+        if sources:
+            img = "<picture>" + "".join(sources) + img + "</picture>"
+        links.append(f'<a href="{href}">{img}</a>')
     return '<p class="bruno-dock" align="center">' + "".join(links) + "</p>", assets

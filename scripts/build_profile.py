@@ -111,6 +111,12 @@ class References(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self.paths.extend(value for key, value in attrs if key in {"src", "href"} and value)
+        if tag == "source":
+            self.paths.extend(
+                value for key, value in attrs
+                if key == "srcset" and value
+                and re.fullmatch(r"(?:\.\./)?assets/buttons/[^\s,]+\.svg", value)
+            )
 
 
 def validate_references(html, origin, planned):

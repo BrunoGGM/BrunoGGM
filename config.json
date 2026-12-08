@@ -1,5 +1,5 @@
 {
-  "theme": "ancestralRelic",
+  "theme": "classicMeadow",
   "variant": "light",
   "profile": {
     "brand": "BRUNO.OS",
@@ -24,21 +24,21 @@
     },
     "profile": {
       "title": "~/bruno/profile.ts",
-      "color": "color3",
+      "color": "color5",
       "content": "content/profile.md",
       "type": "window",
       "size": "small"
     },
     "me": {
       "title": "~/bruno/me.txt",
-      "color": "color4",
+      "color": "color3",
       "content": "content/me.md",
       "type": "window",
       "size": "small"
     },
     "tools": {
       "title": "~/toolbox",
-      "color": "color5",
+      "color": "color4",
       "content": "content/tools.md",
       "type": "window",
       "size": "small"
@@ -82,7 +82,7 @@
           "label": "LinkedIn",
           "icon": "linkedin",
           "href": "https://www.linkedin.com/in/brunoggm/",
-          "color": "color5",
+          "color": "color3",
           "active": true
         },
         {
@@ -90,14 +90,14 @@
           "label": "Repos",
           "icon": "folder",
           "href": "https://github.com/BrunoGGM?tab=repositories",
-          "color": "color4"
+          "color": "color2"
         },
         {
           "id": "activity",
           "label": "Activity",
           "icon": "pulse",
           "href": "https://github.com/BrunoGGM?tab=overview",
-          "color": "color2"
+          "color": "color4"
         }
       ]
     }
