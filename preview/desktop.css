@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--desk:#040608;--panel:#070A0F;--ink:#FFFFFF;--mint:#D3D9D5;--border:#23354F;--link:#31496E}
+:root{color-scheme:dark;--desk:#040406;--panel:#07070A;--ink:#FFFFFF;--mint:#9B5FCB;--border:#55498A;--link:#7666C0}
 *{box-sizing:border-box}
 body{margin:auto;max-width:1060px;background:var(--desk);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
 main{padding:22px}
