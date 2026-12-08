@@ -1,66 +1,90 @@
 # Instalar y mantener Bruno.OS
 
-Si el perfil ya está publicado, empieza por **Editar el perfil**. Usa **Instalar desde el ZIP** si vas a montar Bruno.OS en un repositorio vacío o restaurarlo desde una copia.
-
 ## Editar el perfil
 
 | Quiero cambiar… | Dónde lo edito |
 | --- | --- |
-| Mi presentación y `profile.ts` | `README.md` |
-| El texto de `me.txt` | Los párrafos bajo la imagen `assets/windows/me.svg` en `README.md` |
-| El color o el título de una ventana | El SVG correspondiente en `assets/windows/`. Si cambias el título, actualiza también su texto alternativo en el README. |
-| El orden de las tecnologías | Las etiquetas `img` bajo `~/toolbox` en el README. Hay tres bloques de siete, siete y cuatro iconos, sin títulos visibles. En pantallas estrechas, los iconos pueden repartirse en varias líneas. |
-| Un GIF o un icono animado | `assets/gif/`. Cada tecnología tiene su carpeta en `assets/gif/icons/`. Los SVG de origen están en `assets/icons/`. |
-| El destino de un botón | El atributo `href` del acceso en el README. Su imagen está en `assets/buttons/`. |
+| Nombre, marca, usuario de GitHub y contacto | `config.json`, en `profile` |
+| Títulos de las ventanas | `config.json`, en `windows` |
+| Orden y columnas | `config.json`, en `layout` |
+| Presentación, bloque TypeScript y texto de `me.txt` | `content/about.md`, `content/profile.md` y `content/me.md` |
+| Contribuciones | `content/open_source.md` |
+| Orden de los GIF del inventario | `content/tools.md` |
+| Una animación original | `assets/gif/`. Para generar un icono a partir de su fuente SVG, usa `assets/icons/`. |
+| Tema y variante | `theme` y `variant` en `config.json` |
 
-### Cambiar el tema
+El README y la vista previa se generan a partir de estos archivos. Si editas directamente un resultado generado, el próximo build puede sobrescribirlo.
 
-Edita únicamente `config.json` y selecciona un tema y una variante disponibles:
+### Personalizar la identidad
+
+Añade `profile` al archivo `config.json`, conservando `theme` y `variant`. Reemplaza los valores de ejemplo por los tuyos:
 
 ```json
 {
-  "theme": "catppuccin",
-  "variant": "light"
+  "theme": "ancestralRelic",
+  "variant": "light",
+  "profile": {
+    "brand": "NOMBRE DE TU ESCRITORIO",
+    "name": "Tu nombre completo",
+    "github": "tu-usuario",
+    "website": "",
+    "linkedin": ""
+  }
 }
 ```
 
-Las variantes son `light`, `muted` y `outlined`. Los temas disponibles están definidos por las claves de `themes/themes.json`. Desde la raíz ejecuta:
+Escribe el usuario de GitHub sin `@` ni enlace. El usuario alimenta el encabezado, los accesos, las tarjetas externas y el generador opcional de estadísticas. Si omites un campo, se usa el valor predeterminado del proyecto. Al personalizar una copia, fija los enlaces de contacto con tus URL o déjalos como cadenas vacías para ocultarlos. Puedes indicar `first_name` si usas un nombre compuesto y `website_label` para personalizar la etiqueta de tu web.
 
-```sh
-python3 scripts/generate_theme.py
+Revisa los textos de `content/` y reemplaza la experiencia, la ubicación, las contribuciones y otros datos personales por los tuyos. Cambiar el usuario de GitHub actualiza los enlaces del perfil, pero los enlaces a proyectos o PR se editan en los fragmentos.
+
+### Mover o añadir ventanas
+
+Copia el objeto `layout` de [la configuración predeterminada](templates/defaults.json) a `config.json` si quieres cambiar el orden. Cada fila acepta uno o dos IDs. Una ventana ocupa el ancho completo. Dos se reparten el ancho por igual, salvo que indiques `widths` con dos porcentajes enteros que sumen 100. Quita un ID del layout para ocultar esa ventana.
+
+Para añadir una ventana, crea `content/projects.md`, añade esta entrada dentro de `windows` y coloca `{"windows": ["projects"]}` donde quieras dentro de `layout`:
+
+```json
+"projects": {
+  "title": "projects.md",
+  "content": "content/projects.md",
+  "color": "color4"
+}
 ```
 
-Este comando valida la configuración, regenera las ventanas, botones, GIFs, maqueta y referencias cromáticas del README. Repite el mismo comando dos veces para comprobar que no produce cambios innecesarios. Al subir el cambio de `config.json` a `main`, el workflow `Update Bruno.OS theme` genera y publica automáticamente los assets. También puede ejecutarse manualmente desde Actions. Para recuperar una configuración anterior, restaura el `config.json` anterior o usa `git checkout <commit> -- config.json`.
+El ID también determina el archivo generado `assets/windows/projects.svg`. Puedes modificar el título sin renombrar archivos. El contenido de una ventana se guarda en un `.md` de `content/`. Los títulos pueden usar `{{brand}}`, `{{name}}` y `{{github}}` para reutilizar los valores del perfil.
 
-Para añadir un tema, añade una clave nueva en `themes/themes.json` con las mismas variantes y las seis claves `color1` a `color6`. Las variantes `light` y `muted` usan cadenas hexadecimales; `outlined` usa objetos `{ "background": "#...", "accent": "#..." }`. No es necesario modificar los scripts.
+### Generar y revisar antes de publicar
 
-### Crear recursos y revisar cambios
-
-Desde la raíz del repositorio, puedes generar una barra, un botón o un icono:
+Instala las dependencias con Python 3.10 o posterior y asegúrate de tener FFmpeg disponible en el PATH para regenerar GIF a partir de SVG.
 
 ```sh
-python3 scripts/ui.py window lab "~/bruno/lab.txt"
-python3 scripts/ui.py button blog Blog --icon web
-python3 scripts/icon.py mi-logo.png mi-herramienta --position 22
-python3 scripts/preview.py
+python3 -m pip install -r requirements.txt
+python3 scripts/build_profile.py --check
+python3 scripts/build_profile.py
 ```
 
-Para el tercer comando necesitas un PNG transparente y [Pillow](https://pypi.org/project/Pillow/). Pega la etiqueta que imprime el generador en la sección correspondiente del README. Los comandos y sus opciones están en [la guía de scripts](scripts/README.md).
+Abre `preview/index.html` para revisar la maqueta local. Comprueba también el README en GitHub, que aplica sus propios estilos a las ventanas. El modo `--check` valida sin escribir. En [la guía de scripts](scripts/README.md) hay ejemplos para crear botones, iconos y otros recursos.
 
-Abre `preview/index.html` para revisar la maqueta local. Regenera ese archivo después de editar el README. Antes de guardar, comprueba también la pestaña **Preview** de GitHub y el ancho en móvil. La maqueta usa su propia hoja CSS y GitHub aplica sus estilos al perfil.
+### Temas y publicación automática
 
-## Instalar desde el ZIP
+Las variantes disponibles son `light`, `muted` y `outlined`. Las paletas viven en [themes/themes.json](themes/themes.json). Para actualizar solo el catálogo de temas y sus muestras ejecuta `python3 scripts/theme_preview.py`.
 
-1. Descomprime el ZIP y conserva una copia del README anterior.
-2. Copia `README.md` y `assets/` en la raíz de tu repositorio público `BrunoGGM/BrunoGGM`. Conserva las rutas y las mayúsculas.
-3. Copia `scripts/`, `preview/` y `docs/` si quieres usar los generadores, la maqueta o la configuración opcional. Conserva la documentación de créditos y licencia.
-4. Revisa que las imágenes carguen en **Preview** y guarda los cambios en la rama principal.
+En este repositorio la rama principal es **`master`**. Cuando subes cambios de configuración o de los archivos fuente a esa rama, **Update Bruno.OS profile** valida, genera los archivos afectados y publica un commit si hay diferencias. También puedes ejecutarlo desde Actions. En una copia, el workflow usa la rama predeterminada del repositorio. Si la rama tiene restricciones de escritura, genera los archivos localmente y súbelos por el flujo habitual de tu repositorio.
+
+## Instalar desde una copia o un ZIP
+
+1. Conserva una copia de tu README anterior.
+2. Copia el proyecto en la raíz del repositorio público de perfil, que debe tener el mismo nombre que tu usuario de GitHub.
+3. Ajusta `config.json` y los fragmentos de `content/`. Valida y genera el perfil.
+4. Revisa las imágenes y los enlaces y publica en la rama principal. Incluye el workflow si quieres regenerar el perfil automáticamente.
 
 ## Estadísticas
 
-La racha visible y las tarjetas desplegables leen datos de servicios externos. Si una tarjeta falla, el botón **Activity** abre el historial de contribuciones en GitHub.
+Por defecto, la racha visible y las tarjetas desplegables consultan servicios externos. Si una tarjeta falla, el botón **Activity** abre el calendario en GitHub.
 
-Para usar la tarjeta local opcional, copia [el flujo de ejemplo](docs/stats.yml.example) a `.github/workflows/stats.yml` y conserva `scripts/stats.py`. Con Actions habilitado y permiso de escritura en `contents`, ejecuta **Bruno OS stats**. Cuando aparezca `assets/stats/activity.svg`, cambia el `src` de la tarjeta de racha en el README a esa ruta. El flujo se ejecuta diariamente a las 22:17 UTC y crea un commit si cambian las cifras. También se puede ejecutar manualmente. La racha se calcula hasta el día actual en UTC.
+Para activar la tarjeta local de rachas, añade `"stats": {"mode": "local"}` a `config.json`. Define `GH_TOKEN` en el entorno y ejecuta `python3 scripts/stats.py`, seguido de `python3 scripts/build_profile.py --readme-only`. Hasta que haya un SVG para el usuario configurado, el perfil mostrará un enlace al calendario. Las tarjetas desplegables mantienen sus servicios externos.
+
+Puedes programar esa actualización copiando [el flujo de ejemplo](docs/stats.yml.example) a `.github/workflows/stats.yml`. El flujo consulta el calendario visible, calcula las rachas en UTC y guarda la tarjeta si cambia. Se ejecuta a diario a las 22:17 UTC y se puede lanzar manualmente.
 
 ## Créditos
 

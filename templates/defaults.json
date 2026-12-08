@@ -1,0 +1,97 @@
+{
+  "profile": {
+    "brand": "BRUNO.OS",
+    "name": "Bruno Gómez",
+    "first_name": "Bruno",
+    "github": "BrunoGGM",
+    "website": "https://soybru.no/",
+    "website_label": "soybru.no",
+    "linkedin": "https://www.linkedin.com/in/brunoggm/"
+  },
+  "windows": {
+    "menu": {
+      "title": "{{brand}}   v1.3    /    {{github}}     ·     MX",
+      "color": "color1"
+    },
+    "about": {
+      "title": "about_me.gif",
+      "color": "color2",
+      "content": "content/about.md"
+    },
+    "profile": {
+      "title": "~/bruno/profile.ts",
+      "color": "color3",
+      "content": "content/profile.md"
+    },
+    "me": {
+      "title": "~/bruno/me.txt",
+      "color": "color4",
+      "content": "content/me.md"
+    },
+    "tools": {
+      "title": "~/toolbox",
+      "color": "color5",
+      "content": "content/tools.md"
+    },
+    "log": {
+      "title": "open_source.log",
+      "color": "color6",
+      "content": "content/open_source.md"
+    },
+    "stats": {
+      "title": "~/github/stats.monitor",
+      "color": "color1",
+      "content": "content/stats.md"
+    },
+    "dock": {
+      "title": "{{brand}}    /    shortcuts",
+      "color": "color2",
+      "content": "content/dock.md"
+    }
+  },
+  "layout": [
+    {
+      "windows": [
+        "menu"
+      ]
+    },
+    {
+      "windows": [
+        "about",
+        "profile"
+      ],
+      "widths": [
+        40,
+        60
+      ]
+    },
+    {
+      "windows": [
+        "me"
+      ]
+    },
+    {
+      "windows": [
+        "tools",
+        "log"
+      ],
+      "widths": [
+        60,
+        40
+      ]
+    },
+    {
+      "windows": [
+        "stats"
+      ]
+    },
+    {
+      "windows": [
+        "dock"
+      ]
+    }
+  ],
+  "stats": {
+    "mode": "external"
+  }
+}

@@ -26,6 +26,10 @@ def get_existing_param(url, name):
 def main():
     palette = resolve_theme()
     text = README.read_text(encoding="utf-8")
+    README.write_text(apply_theme(text, palette), encoding="utf-8")
+
+
+def apply_theme(text, palette):
     accents = palette["colors"]
 
     streak_pattern = r"https://streak-stats\.demolab\.com/\?[^\"\s<]+"
@@ -41,7 +45,7 @@ def main():
         lambda match: _update_github_stats_url(match.group(0), accents),
         text,
     )
-    README.write_text(text, encoding="utf-8")
+    return text
 
 
 def _update_streak_url(url, colors):

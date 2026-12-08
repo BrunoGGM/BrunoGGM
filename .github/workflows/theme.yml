@@ -1,57 +1,54 @@
-name: Update Bruno.OS theme
+name: Update Bruno.OS profile
 
 on:
   push:
-    branches:
-      - master
     paths:
-      - "config.json"
+      - config.json
+      - 'content/**'
+      - 'templates/**'
+      - themes/themes.json
+      - 'assets/icons/**'
+      - 'scripts/**'
+      - requirements.txt
+      - .github/workflows/theme.yml
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: bruno-os-theme
+  group: bruno-os-generated-assets
   cancel-in-progress: false
 
 jobs:
-  update-theme:
-    if: github.actor != 'github-actions[bot]'
+  build-profile:
+    if: github.ref_name == github.event.repository.default_branch && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: ${{ github.event.repository.default_branch }}
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
 
-      - name: Install asset dependencies
+      - name: Install dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg python3-pil
-          python3 -m pip install --break-system-packages "Pillow>=10"
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -r requirements.txt
 
-      - name: Validate and generate theme assets
-        run: python3 scripts/generate_theme.py
-
-      - name: Check generated changes
-        id: changes
+      - name: Validate and generate
         run: |
-          git add README.md preview assets
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
+          python3 scripts/build_profile.py --check
+          python3 scripts/build_profile.py
 
-      - name: Commit and publish generated files
-        if: steps.changes.outputs.changed == 'true'
+      - name: Publish generated changes
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --cached --stat
-          git commit -m "Update Bruno.OS theme"
+          git add -- README.md preview assets/windows assets/buttons assets/gif/icons assets/.profile-build.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Regenerate Bruno.OS profile"
           git push
