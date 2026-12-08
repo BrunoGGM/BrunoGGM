@@ -43,7 +43,7 @@ def validate_dock(dock, field):
     seen = set()
     for index, button in enumerate(buttons):
         key = f"{field}.buttons[{index}]"
-        object_fields(button, key, {"id", "label", "icon", "href", "color", "show_label"})
+        object_fields(button, key, {"id", "label", "icon", "href", "color", "show_label", "active"})
         button_id = line(button.get("id"), f"{key}.id", 48)
         if not ID.fullmatch(button_id) or button_id in seen:
             raise ValueError(f"{key}.id debe ser válido y único en el dock")
@@ -62,8 +62,9 @@ def validate_dock(dock, field):
         color = line(button.get("color", "color1"), f"{key}.color", 10)
         if color not in COLOR_ROLES | {"neutral"} and not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
             raise ValueError(f"{key}.color debe ser neutral, un rol del tema o #RRGGBB")
-        if "show_label" in button and not isinstance(button["show_label"], bool):
-            raise ValueError(f"{key}.show_label debe ser true o false")
+        for field_name in ("show_label", "active"):
+            if field_name in button and not isinstance(button[field_name], bool):
+                raise ValueError(f"{key}.{field_name} debe ser true o false")
 
 
 def read_profile():

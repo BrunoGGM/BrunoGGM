@@ -82,7 +82,8 @@
           "label": "LinkedIn",
           "icon": "linkedin",
           "href": "https://www.linkedin.com/in/brunoggm/",
-          "color": "color5"
+          "color": "color5",
+          "active": true
         },
         {
           "id": "repos",

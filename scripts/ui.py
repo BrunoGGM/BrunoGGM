@@ -25,6 +25,7 @@ p.add_argument('--style',choices=['dock','classic',*VARIANTS],default='dock',hel
 p.add_argument('--width',type=int,help='Ancho del SVG de ventana')
 p.add_argument('--size',choices=SIZES,help='Tamaño en floating o taskbar')
 p.add_argument('--show-label',action=argparse.BooleanOptionalAction,help='Mostrar la etiqueta en floating o taskbar')
+p.add_argument('--active',action='store_true',help='Mostrar el indicador de activo en floating o taskbar')
 a=p.parse_args()
 palette=resolve_theme()
 if a.style in VARIANTS:
@@ -37,6 +38,8 @@ if a.style in VARIANTS:
     button = {"icon": a.icon, "label": a.titulo}
     if a.color:
         button["color"] = a.color
+    if a.active:
+        button["active"] = True
     if a.show_label is not None:
         button["show_label"] = a.show_label
     try:
@@ -49,8 +52,8 @@ if a.style in VARIANTS:
         p.error(str(exc))
     print(f'<img src="{path.as_posix()}" alt="{escape(a.titulo)}">')
     sys.exit(0)
-if a.size is not None:
-    p.error('--size solo se aplica a floating o taskbar')
+if a.size is not None or a.active:
+    p.error('--size y --active solo se aplican a floating o taskbar')
 if a.icon not in icons:
     p.error('Para dock y classic usa web, linkedin, folder, pulse o terminal')
 color=a.color or palette['mint']

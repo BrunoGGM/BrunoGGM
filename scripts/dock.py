@@ -112,6 +112,7 @@ def render_button(button, variant, palette, *, size="medium", first=True, last=T
         f'rx="{corners}" fill="{surface}" stroke="{border}"/>'
     )
     label = escape(button["label"])
+    active = button.get("active", False)
 
     if variant == "floating":
         if outlined:
@@ -127,7 +128,10 @@ def render_button(button, variant, palette, *, size="medium", first=True, last=T
             button["icon"], glyph_color, 29, 27, 32,
             linkedin_style="outline" if outlined else "badge",
         )
-        dot = f'<circle cx="29" cy="{50 if show_label else 54}" r="1.6" fill="{palette["mint"]}"/>'
+        dot = (
+            f'<circle class="dock-active" cx="29" cy="{50 if show_label else 54}" r="1.6" fill="{palette["mint"]}"/>'
+            if active else ""
+        )
         max_length = min(48, 5.4 * len(button["label"]))
         label_markup = (
             f'<text x="29" y="60" font-size="8" text-anchor="middle" '
@@ -154,9 +158,13 @@ def render_button(button, variant, palette, *, size="medium", first=True, last=T
         divider = f'<path d="M{width-1} 10v22" stroke="{border}"/>' if not last and not outlined else ""
         custom_accent = (
             f'<path d="M{glyph_x-5} 34h10" stroke="{accent}" stroke-width="1.5"/>'
-            if button["icon"] not in BUILTIN_ICONS and not outlined else ""
+            if button["icon"] not in BUILTIN_ICONS and not outlined and not active else ""
         )
-        art = frame + glyph + label_markup + divider + custom_accent
+        dot = (
+            f'<circle class="dock-active" cx="{width / 2:g}" cy="35" r="1.6" fill="{palette["mint"]}"/>'
+            if active else ""
+        )
+        art = frame + glyph + label_markup + divider + custom_accent + dot
 
     scale = SIZES[size]
     return (
@@ -181,8 +189,9 @@ def render_dock(key, variant, buttons: Sequence[dict], palette, *, size="medium"
         )
         href = escape(button["href"])
         label = escape(button["label"])
+        accessible_label = f"{label} (active)" if button.get("active", False) else label
         links.append(
             f'<a href="{href}"><img src="{path.as_posix()}" width="{max(1, round(width * scale))}" '
-            f'height="{max(1, round(height * scale))}" alt="{label}" title="{label}"></a>'
+            f'height="{max(1, round(height * scale))}" alt="{accessible_label}" title="{label}"></a>'
         )
     return '<p class="bruno-dock" align="center">' + "".join(links) + "</p>", assets
