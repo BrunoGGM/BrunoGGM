@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 60" width="1000" height="60">
 <title>~/github/stats.monitor</title>
-<style>rect{fill:#23292E}text{font:bold 27px monospace;fill:#FFFFFF}</style>
+<style>rect{fill:#01A1FF}text{font:bold 27px monospace;fill:#000000}</style>
 <rect width="100%" height="100%" rx="7"/><text x="16" y="39">~/github/stats.monitor</text><text x="984" y="39" text-anchor="end">_ ×</text></svg>

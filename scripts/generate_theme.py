@@ -11,14 +11,14 @@ from theme import readable_text, resolve_theme
 
 ROOT = Path(__file__).resolve().parent.parent
 WINDOWS = {
-    "menu": ("BRUNO.OS   v1.3    /    BrunoGGM     ·     MX", "color1", 1000, 60, 27),
-    "dock": ("BRUNO.OS    /    shortcuts", "color1", 1000, 60, 27),
-    "about": ("about_me.gif", "color2", 400, 48, 22),
-    "profile": ("~/bruno/profile.ts", "color1", 600, 48, 22),
-    "me": ("~/bruno/me.txt", "color3", 1000, 60, 27),
-    "tools": ("~/toolbox", "color4", 600, 48, 22),
-    "log": ("open_source.log", "color5", 400, 48, 22),
-    "stats": ("~/github/stats.monitor", "color6", 1000, 60, 27),
+    "menu": ("BRUNO.OS   v1.3    /    BrunoGGM     ·     MX", 1000, 60, 27),
+    "about": ("about_me.gif", 400, 48, 22),
+    "profile": ("~/bruno/profile.ts", 600, 48, 22),
+    "me": ("~/bruno/me.txt", 1000, 60, 27),
+    "tools": ("~/toolbox", 600, 48, 22),
+    "log": ("open_source.log", 400, 48, 22),
+    "stats": ("~/github/stats.monitor", 1000, 60, 27),
+    "dock": ("BRUNO.OS    /    shortcuts", 1000, 60, 27),
 }
 BUTTONS = {
     "web": ("Website", "web", "color1"),
@@ -28,14 +28,14 @@ BUTTONS = {
 }
 
 
-def render_window(name, title, role, width, height, font_size, palette):
+def render_window(name, title, color, width, height, font_size):
     baseline = 39 if height == 60 else 31
-    title_color = readable_text(palette["colors"][role])
+    title_color = readable_text(color)
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" '
         f'viewBox="0 0 {width} {height}" width="{width}" height="{height}">\n'
         f"<title>{escape(title)}</title>\n"
-        f"<style>rect{{fill:{palette['colors'][role]}}}"
+        f"<style>rect{{fill:{color}}}"
         f"text{{font:bold {font_size}px monospace;fill:{title_color}}}</style>\n"
         f'<rect width="100%" height="100%" rx="7"/>'
         f'<text x="16" y="{baseline}">{escape(title)}</text>'
@@ -47,8 +47,10 @@ def render_window(name, title, role, width, height, font_size, palette):
 
 def regenerate():
     palette = resolve_theme()
-    for name, (title, role, width, height, font_size) in WINDOWS.items():
-        render_window(name, title, role, width, height, font_size, palette)
+    colors = list(palette["colors"].values())
+    for index, (name, (title, width, height, font_size)) in enumerate(WINDOWS.items()):
+        color = colors[index % len(colors)]
+        render_window(name, title, color, width, height, font_size)
     for name, (title, icon, role) in BUTTONS.items():
         subprocess.run(
             [
