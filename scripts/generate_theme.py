@@ -12,19 +12,34 @@ BUTTONS = {
 }
 
 
-def window_svg(title, color, width, height):
-    baseline = 39 if height == 60 else 31
-    preferred_size = 27 if height == 60 else 22
+WINDOW_METRICS = {
+    "small": ((44, 21, 29), (36, 17, 23)),
+    "medium": ((60, 27, 39), (48, 22, 31)),
+    "large": ((76, 32, 49), (61, 26, 39)),
+}
+
+
+def window_svg(title, palette, role, width, *, size="medium", columns=False):
+    height, preferred_size, baseline = WINDOW_METRICS[size][int(columns)]
+    accent = palette["colors"][role]
+    if palette["variant"] == "outlined":
+        background = palette["backgrounds"][role]
+        frame = (
+            f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" '
+            f'rx="6" stroke="{accent}" stroke-width="2"/>'
+        )
+    else:
+        background = accent
+        frame = '<rect width="100%" height="100%" rx="7"/>'
     units = sum(2 if ord(char) >= 0x2E80 else 1 for char in title)
     font_size = min(preferred_size, max(1, (width - 79) * 5 // (max(1, units) * 3)))
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" '
         f'viewBox="0 0 {width} {height}" width="{width}" height="{height}">\n'
         f"<title>{escape(title)}</title>\n"
-        f"<style>rect{{fill:{color}}}"
-        f"text{{font:bold {font_size}px monospace;fill:{readable_text(color)}}}</style>\n"
-        f'<rect width="100%" height="100%" rx="7"/>'
-        f'<text x="16" y="{baseline}">{escape(title)}</text>'
+        f"<style>rect{{fill:{background}}}"
+        f"text{{font:bold {font_size}px monospace;fill:{readable_text(background)}}}</style>\n"
+        f'{frame}<text x="16" y="{baseline}">{escape(title)}</text>'
         f'<text x="{width - 16}" y="{baseline}" text-anchor="end">_ ×</text>'
         "</svg>"
     )

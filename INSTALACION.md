@@ -5,7 +5,7 @@
 | Quiero cambiar… | Dónde lo edito |
 | --- | --- |
 | Nombre, marca, usuario de GitHub y contacto | `config.json`, en `profile` |
-| Títulos de las ventanas | `config.json`, en `windows` |
+| Títulos y tamaño de las ventanas | `config.json`, en `windows` |
 | Orden y columnas | `config.json`, en `layout` |
 | Presentación, bloque TypeScript y texto de `me.txt` | `content/about.md`, `content/profile.md` y `content/me.md` |
 | Contribuciones | `content/open_source.md` |
@@ -48,11 +48,18 @@ Para añadir una ventana, crea `content/projects.md`, añade esta entrada dentro
 "projects": {
   "title": "projects.md",
   "content": "content/projects.md",
-  "color": "color4"
+  "color": "color4",
+  "size": "small"
 }
 ```
 
 El ID también determina el archivo generado `assets/windows/projects.svg`. Puedes modificar el título sin renombrar archivos. El contenido de una ventana se guarda en un `.md` de `content/`. Los títulos pueden usar `{{brand}}`, `{{name}}` y `{{github}}` para reutilizar los valores del perfil.
+
+### Tamaño y estilo de una ventana
+
+Usa `windows.<id>.size` para elegir `small`, `medium` o `large`. Cambia el alto de la barra y el tamaño del título. El ancho sigue dependiendo de `layout`. Si omites el tamaño, se usa `medium`. Este perfil configura las ventanas en `small`.
+
+Con la variante de tema `outlined`, la barra usa el fondo y el contorno del rol indicado en `color`. Las variantes `light` y `muted` usan un fondo de color plano.
 
 ### Personalizar el dock
 

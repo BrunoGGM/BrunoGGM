@@ -12,43 +12,50 @@
     "menu": {
       "title": "{{brand}}   v1.3    /    {{github}}     ·     MX",
       "color": "color1",
-      "type": "window"
+      "type": "window",
+      "size": "medium"
     },
     "about": {
       "title": "about_me.gif",
       "color": "color2",
       "content": "content/about.md",
-      "type": "window"
+      "type": "window",
+      "size": "medium"
     },
     "profile": {
       "title": "~/bruno/profile.ts",
       "color": "color3",
       "content": "content/profile.md",
-      "type": "window"
+      "type": "window",
+      "size": "medium"
     },
     "me": {
       "title": "~/bruno/me.txt",
       "color": "color4",
       "content": "content/me.md",
-      "type": "window"
+      "type": "window",
+      "size": "medium"
     },
     "tools": {
       "title": "~/toolbox",
       "color": "color5",
       "content": "content/tools.md",
-      "type": "window"
+      "type": "window",
+      "size": "medium"
     },
     "log": {
       "title": "open_source.log",
       "color": "color6",
       "content": "content/open_source.md",
-      "type": "window"
+      "type": "window",
+      "size": "medium"
     },
     "stats": {
       "title": "~/github/stats.monitor",
       "color": "color1",
       "content": "content/stats.md",
-      "type": "window"
+      "type": "window",
+      "size": "medium"
     },
     "dock": {
       "type": "dock",

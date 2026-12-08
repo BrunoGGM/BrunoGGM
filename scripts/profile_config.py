@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from dock import SIZES, VARIANTS, icon_source
+from generate_theme import WINDOW_METRICS
 from theme import ROOT, load_config
 
 ID = re.compile(r"[a-z][a-z0-9_-]{0,47}")
@@ -110,7 +111,10 @@ def read_profile():
             continue
         if window.get("type", "window") != "window":
             raise ValueError(f"{field}.type debe ser window o dock")
-        object_fields(window, field, {"type", "title", "content", "color"})
+        object_fields(window, field, {"type", "title", "content", "color", "size"})
+        size = window.get("size", "medium")
+        if not isinstance(size, str) or size not in WINDOW_METRICS:
+            raise ValueError(f"{field}.size debe ser small, medium o large")
         line(window.get("title"), f"{field}.title", 180)
         color = line(window.get("color", "color1"), f"{field}.color", 10)
         if color not in COLOR_ROLES:

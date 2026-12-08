@@ -81,9 +81,9 @@ def render_profile(settings, palette):
                 title = fill(window["title"], profile, f"windows.{key}.title")
                 path = Path(f"assets/windows/{key}.svg")
                 section_assets[path] = window_svg(
-                    title, palette["colors"][window.get("color", "color1")],
+                    title, palette, window.get("color", "color1"),
                     max(240, width * 10) if columns else 1000,
-                    48 if columns else 60,
+                    size=window.get("size", "medium"), columns=columns,
                 )
                 section = f'<img src="{path.as_posix()}" width="100%" alt="{escape(title)}">'
                 if source := window.get("content"):
