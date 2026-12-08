@@ -147,18 +147,22 @@ def read_manifest():
     return json.loads(read(MANIFEST))
 
 
+def pending_icons(entries, manifest):
+    for position, source, target, fingerprint in entries:
+        current = ROOT / target
+        previous = manifest.get(target.as_posix(), {})
+        if (previous.get("input") != fingerprint or not current.is_file()
+                or previous.get("output") != sha256(current.read_bytes()).hexdigest()):
+            yield position, source
+
+
 def generate_assets(work, palette, entries, manifest):
     def run_script(name, *args):
         subprocess.run([sys.executable, str(ROOT / "scripts" / name), *args], cwd=work, check=True)
 
     for name, (title, icon, role) in BUTTONS.items():
         run_script("ui.py", "button", name, title, "--icon", icon, "--color", palette["colors"][role])
-    for position, source, target, fingerprint in entries:
-        current = ROOT / target
-        previous = manifest.get(target.as_posix(), {})
-        if (previous.get("input") == fingerprint and current.is_file()
-                and previous.get("output") == sha256(current.read_bytes()).hexdigest()):
-            continue
+    for position, source in pending_icons(entries, manifest):
         run_script("icon.py", str(source), source.stem, "--position", str(position))
 
 
@@ -225,9 +229,14 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true", help="Valida sin escribir")
     modes.add_argument("--readme-only", action="store_true", help="Actualiza README y vista previa con los recursos existentes")
+    modes.add_argument("--needs-ffmpeg", action="store_true", help="Indica si hay iconos que regenerar")
     args = parser.parse_args()
     try:
-        build(check=args.check, readme_only=args.readme_only)
+        if args.needs_ffmpeg:
+            needs_ffmpeg = next(pending_icons(icon_inputs(resolve_theme()), read_manifest()), None) is not None
+            print("true" if needs_ffmpeg else "false")
+        else:
+            build(check=args.check, readme_only=args.readme_only)
     except (ValueError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Bruno.OS: {exc}\n")
     return 0
