@@ -1,5 +1,6 @@
 """Regenerate every theme-aware Bruno.OS asset and reference."""
 import argparse
+from html import escape
 import subprocess
 import sys
 from pathlib import Path
@@ -10,50 +11,55 @@ from theme import resolve_theme
 
 ROOT = Path(__file__).resolve().parent.parent
 WINDOWS = {
-    "menu": ("BRUNO.OS   v1.3    /    BrunoGGM     ·     MX", "color1", 1000),
-    "dock": ("BRUNO.OS    /    shortcuts", "color1", 1000),
-    "about": ("about_me.gif", "color2", 400),
-    "profile": ("~/bruno/profile.ts", "color1", 400),
-    "me": ("~/bruno/me.txt", "color3", 400),
-    "tools": ("~/toolbox", "color4", 400),
-    "log": ("open_source.log", "color5", 400),
-    "stats": ("~/github/stats.monitor", "color6", 400),
+    "menu": ("BRUNO.OS   v1.3    /    BrunoGGM     ·     MX", "color1", 1000, 60, 27),
+    "dock": ("BRUNO.OS    /    shortcuts", "color1", 1000, 60, 27),
+    "about": ("about_me.gif", "color2", 400, 48, 22),
+    "profile": ("~/bruno/profile.ts", "color1", 600, 48, 22),
+    "me": ("~/bruno/me.txt", "color3", 1000, 60, 27),
+    "tools": ("~/toolbox", "color4", 600, 48, 22),
+    "log": ("open_source.log", "color5", 400, 48, 22),
+    "stats": ("~/github/stats.monitor", "color6", 1000, 60, 27),
 }
 BUTTONS = {
-    "web": ("Website", "terminal", "color1"),
+    "web": ("Website", "web", "color1"),
     "linkedin": ("LinkedIn", "linkedin", "color5"),
     "repos": ("Repositories", "folder", "color4"),
     "activity": ("Activity", "pulse", "color2"),
 }
 
 
-def run_ui(*args):
-    subprocess.run([sys.executable, "scripts/ui.py", *args], cwd=ROOT, check=True)
-
-
-def svg_color(palette, role):
-    value = palette["colors"][role]
-    if palette["variant"] == "outlined":
-        return value
-    return value
+def render_window(name, title, role, width, height, font_size, palette):
+    baseline = 39 if height == 60 else 31
+    title_color = palette["text"]
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" '
+        f'viewBox="0 0 {width} {height}" width="{width}" height="{height}">\n'
+        f"<title>{escape(title)}</title>\n"
+        f"<style>rect{{fill:{palette['colors'][role]}}}"
+        f"text{{font:bold {font_size}px monospace;fill:{title_color}}}</style>\n"
+        f'<rect width="100%" height="100%" rx="7"/>'
+        f'<text x="16" y="{baseline}">{escape(title)}</text>'
+        f'<text x="{width - 16}" y="{baseline}" text-anchor="end">_ ×</text>'
+        "</svg>"
+    )
+    (ROOT / "assets" / "windows" / f"{name}.svg").write_text(svg, encoding="utf-8")
 
 
 def regenerate():
     palette = resolve_theme()
-    for name, (title, role, width) in WINDOWS.items():
-        run_ui(
-            "window", name, title,
-            "--color", svg_color(palette, role),
-            "--force",
-            "--width", str(width),
-        )
+    for name, (title, role, width, height, font_size) in WINDOWS.items():
+        render_window(name, title, role, width, height, font_size, palette)
     for name, (title, icon, role) in BUTTONS.items():
-        run_ui(
-            "button", name, title,
-            "--icon", icon,
-            "--color", svg_color(palette, role),
-            "--style", "dock",
-            "--force",
+        subprocess.run(
+            [
+                sys.executable, "scripts/ui.py", "button", name, title,
+                "--icon", icon,
+                "--color", palette["colors"][role],
+                "--style", "dock",
+                "--force",
+            ],
+            cwd=ROOT,
+            check=True,
         )
 
     # Rebuild animated technology badges from their SVG source assets.

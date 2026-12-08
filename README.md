@@ -96,14 +96,14 @@ const BRUNO = {
 <img src="assets/windows/stats.svg" width="100%" alt="~/github/stats.monitor">
 
 <p align="center">
-<a href="https://github.com/BrunoGGM?tab=overview"><img src="https://streak-stats.demolab.com/?user=BrunoGGM&amp;hide_border=true&amp;background=070A0F&amp;ring=D3D9D5&amp;fire=D0A34D&amp;currStreakNum=D0A34D&amp;sideNums=B42B3C&amp;currStreakLabel=D3D9D5&amp;sideLabels=FFFFFF&amp;dates=31496E&amp;stroke=23354F" width="620" alt="BrunoGGM · Open contribution history"></a>
+<a href="https://github.com/BrunoGGM?tab=overview"><img src="https://streak-stats.demolab.com/?user=BrunoGGM&amp;hide_border=true&amp;background=101923&amp;ring=D3D9D5&amp;fire=D0A34D&amp;currStreakNum=D0A34D&amp;sideNums=B42B3C&amp;currStreakLabel=D3D9D5&amp;sideLabels=EDF6FF&amp;dates=ABC6D8&amp;stroke=446670" width="620" alt="BrunoGGM · Open contribution history"></a>
 </p>
 
 <details>
 <summary>📊 More stats · public repositories</summary>
 <p align="center">
-<img src="https://github-stats-extended.vercel.app/api?username=BrunoGGM&amp;show_icons=true&amp;hide_border=true&amp;bg_color=070A0F&amp;title_color=D3D9D5&amp;text_color=FFFFFF&amp;icon_color=D0A34D" width="435" alt="GitHub activity">
-<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=BrunoGGM&amp;layout=compact&amp;hide_border=true&amp;bg_color=282432&amp;title_color=E6CD88&amp;text_color=FFFFFF&amp;icon_color=E696B3" width="350" alt="Languages in public repositories">
+<img src="https://github-stats-extended.vercel.app/api?username=BrunoGGM&amp;show_icons=true&amp;hide_border=true&amp;bg_color=101923&amp;title_color=D3D9D5&amp;text_color=EDF6FF&amp;icon_color=D0A34D" width="435" alt="GitHub activity">
+<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=BrunoGGM&amp;layout=compact&amp;hide_border=true&amp;bg_color=101923&amp;title_color=B42B3C&amp;text_color=EDF6FF" width="350" alt="Languages in public repositories">
 </p>
 </details>
 
