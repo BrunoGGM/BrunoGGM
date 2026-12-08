@@ -59,13 +59,17 @@ def icon_source(icon):
     return root
 
 
-def icon_markup(icon, color, x, y, size, *, filled_linkedin=False):
+def icon_markup(icon, color, x, y, size, *, linkedin_style="badge"):
     source = icon_source(icon)
     if source is None:
         glyph = GLYPHS[icon]
-        if icon == "linkedin" and filled_linkedin:
+        if icon == "linkedin" and linkedin_style == "accent":
             glyph = glyph.replace('fill="#142032"', f'fill="{color}"').replace(
                 'fill="#FFFFFF"', f'fill="{readable_text(color)}"'
+            )
+        elif icon == "linkedin" and linkedin_style == "outline":
+            glyph = glyph.replace('fill="#142032" stroke="none"', 'fill="none"').replace(
+                'fill="#FFFFFF"', f'fill="{color}"'
             )
         return (
             f'<g transform="translate({x} {y}) scale({size / 36:.3f})" '
@@ -85,55 +89,73 @@ def button_dimensions(button, variant):
     """Un lienzo de alto fijo, con espacio opcional para la etiqueta."""
     show_label = button.get("show_label", variant == "taskbar")
     if variant == "floating":
-        return 64, 77, show_label
-    return (max(64, 42 + 7 * len(button["label"])) if show_label else 56), 50, show_label
+        return 54, 58, show_label
+    return (max(60, 34 + 7 * len(button["label"])) if show_label else 46), 42, show_label
 
 
 def render_button(button, variant, palette, *, first=True, last=True):
     width, height, show_label = button_dimensions(button, variant)
     tone = button.get("color", "neutral" if button["icon"] == "github" else "color1")
+    surface = palette["panel"]
     ink = palette["ink"]
-    surface = blend(palette["panel"], ink, 0.07)
-    border = blend(surface, ink, 0.21)
+    border = blend(surface, ink, 0.22)
     accent = palette["colors"].get(tone, tone) if tone != "neutral" else ink
-    corners = 13 if variant == "floating" else 6
-    left = 1 if first else -corners
-    right = width - 1 if last else width + corners
+    outlined = palette["variant"] == "outlined"
+    button_background = palette["backgrounds"].get(tone, surface)
+    button_stroke = accent if outlined and tone != "neutral" else border
+    corners = 8 if variant == "floating" else 5
+    left = 0.5 if first else -corners
+    right = width - 0.5 if last else width + corners
     tray = (
-        f'<rect x="{left}" y="1" width="{right-left}" height="{height-2}" '
-        f'rx="{corners}" fill="{surface}" stroke="{border}" stroke-width="1.5"/>'
+        f'<rect x="{left}" y="0.5" width="{right-left}" height="{height-1}" '
+        f'rx="{corners}" fill="{surface}" stroke="{border}"/>'
     )
     label = escape(button["label"])
 
     if variant == "floating":
-        tile_color = blend(surface, ink, 0.09) if tone == "neutral" else accent
-        tile = f'<rect x="11" y="8" width="42" height="42" rx="9" fill="{tile_color}"/>'
-        glyph = icon_markup(button["icon"], readable_text(tile_color), 32, 29, 31)
-        dot = f'<circle cx="32" cy="{54 if show_label else 62}" r="2.6" fill="{palette["mint"]}"/>'
-        max_length = min(54, 6 * len(button["label"]))
+        if outlined:
+            tile_color = button_background
+            tile_outline = f' stroke="{button_stroke}"'
+            glyph_color = accent if tone != "neutral" else readable_text(tile_color)
+        else:
+            tile_color = palette["desk"] if tone == "neutral" else accent
+            tile_outline = ""
+            glyph_color = readable_text(tile_color)
+        tile = f'<rect x="9" y="6" width="36" height="36" rx="6" fill="{tile_color}"{tile_outline}/>'
+        glyph = icon_markup(
+            button["icon"], glyph_color, 27, 24, 26,
+            linkedin_style="outline" if outlined else "badge",
+        )
+        dot = f'<circle cx="27" cy="{46 if show_label else 50}" r="1.6" fill="{palette["mint"]}"/>'
+        max_length = min(48, 5.4 * len(button["label"]))
         label_markup = (
-            f'<text x="32" y="68" font-size="9" text-anchor="middle" '
+            f'<text x="27" y="55" font-size="8" text-anchor="middle" '
             f'textLength="{max_length}" lengthAdjust="spacingAndGlyphs">{label}</text>'
             if show_label else ""
         )
         art = tile + glyph + dot + label_markup
     else:
-        bevel = f'<path d="M{4 if first else 0} 4H{width - (4 if last else 0)}" stroke="{border}"/>'
-        start = (
-            f'<rect x="7" y="8" width="{width-14}" height="34" rx="4" '
-            f'fill="{palette["panel"]}" stroke="{border}"/>'
-            if first else ""
+        frame = (
+            f'<rect x="4" y="4" width="{width-8}" height="{height-8}" rx="4" '
+            f'fill="{button_background}" stroke="{button_stroke}"/>'
+            if first or outlined else ""
         )
+        glyph_x = 17 if show_label else width / 2
         glyph = icon_markup(
-            button["icon"], accent, 21 if show_label else width / 2, 25, 25, filled_linkedin=True
+            button["icon"], accent, glyph_x, 21, 22,
+            linkedin_style="outline" if outlined else "accent",
         )
-        label_markup = f'<text x="39" y="29" font-size="11">{label}</text>' if show_label else ""
-        divider = f'<path d="M{width-1} 12v26" stroke="{border}"/>' if not last else ""
+        label_color = readable_text(button_background) if outlined else ink
+        label_markup = (
+            f'<text x="30" y="25" font-size="11" fill="{label_color}">{label}</text>'
+            if show_label else ""
+        )
+        divider = f'<path d="M{width-1} 10v22" stroke="{border}"/>' if not last and not outlined else ""
         custom_accent = (
-            f'<path d="M{15 if show_label else width / 2 - 6} 41h12" stroke="{accent}" stroke-width="2"/>'
-            if button["icon"] not in BUILTIN_ICONS else ""
+            f'<path d="M{glyph_x-5} 34h10" stroke="{accent}" stroke-width="1.5"/>'
+            if button["icon"] not in BUILTIN_ICONS and not outlined else ""
         )
-        art = bevel + start + glyph + label_markup + divider + custom_accent
+        art = frame + glyph + label_markup + divider + custom_accent
 
     return (
         f'<svg xmlns="{SVG}" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'

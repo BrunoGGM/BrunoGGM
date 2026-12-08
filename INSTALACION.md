@@ -64,6 +64,8 @@ Las entradas de `windows` pueden tener `type: "window"` o `type: "dock"`. Las ve
 - Pega una URL HTTP(S) en `href`. Se usa tal cual y puedes apuntarla al sitio que quieras. Si cambias tu usuario de GitHub, actualiza también los enlaces de los botones que apunten a tu perfil.
 - Usa un icono incluido (`github`, `web`, `linkedin`, `folder`, `pulse` o `terminal`), o guarda un SVG autónomo en `assets/dock/icons/` y pega su ruta en `icon`. El color del botón acepta `neutral`, un rol del tema como `color1` o un hexadecimal. Tu SVG conserva sus propios colores.
 
+El dock sigue la variante del tema. `light` y `muted` usan colores planos y `outlined` aplica el fondo y el contorno del rol de cada botón. Puedes combinar cualquier variante de tema con `floating` o `taskbar`.
+
 Por ejemplo, después de guardar el archivo `assets/dock/icons/blog.svg`, añade esta entrada a `windows.dock.buttons`:
 
 ```json
