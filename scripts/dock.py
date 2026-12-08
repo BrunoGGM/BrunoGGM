@@ -160,11 +160,12 @@ def render_button(button, variant, palette, *, size="medium", first=True, last=T
             f'<path d="M{glyph_x-5} 34h10" stroke="{accent}" stroke-width="1.5"/>'
             if button["icon"] not in BUILTIN_ICONS and not outlined and not active else ""
         )
-        dot = (
-            f'<circle class="dock-active" cx="{width / 2:g}" cy="35" r="1.6" fill="{palette["mint"]}"/>'
+        indicator = (
+            f'<path class="dock-active" d="M{width / 2 - 7:g} 35h14" '
+            f'stroke="{palette["mint"]}" stroke-width="2" stroke-linecap="round"/>'
             if active else ""
         )
-        art = frame + glyph + label_markup + divider + custom_accent + dot
+        art = frame + glyph + label_markup + divider + custom_accent + indicator
 
     scale = SIZES[size]
     return (

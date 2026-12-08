@@ -68,7 +68,7 @@ Las entradas de `windows` pueden tener `type: "window"` o `type: "dock"`. Las ve
 - Usa `windows.dock.variant: "floating"` para la bandeja compacta con puntos debajo de los iconos. Las etiquetas se ocultan por defecto.
 - Usa `"taskbar"` para la barra retro. Las etiquetas se muestran por defecto. El botón de GitHub conserva `"show_label": false` para mostrar solo el icono.
 - Ajusta `windows.dock.size` a `"small"`, `"medium"` o `"large"`. `medium` mantiene el tamaño original. `large` aumenta la bandeja y los iconos aproximadamente un 35 % en escritorio. En este perfil está activo `large`.
-- Añade `"active": true` a un botón para mostrar un punto en `floating` y `taskbar`. Si usas `false` u omites el campo, el punto se oculta. Es un indicador visual configurable.
+- Añade `"active": true` a un botón para mostrar un punto en `floating` o una raya en `taskbar`. Si usas `false` u omites el campo, se oculta el indicador. Es un indicador visual configurable.
 - Reordena `buttons` para mover los accesos. Usa un ID distinto para cada uno. `label` da un nombre al enlace incluso cuando el texto está oculto.
 - Pega una URL HTTP(S) en `href`. Se usa tal cual y puedes apuntarla al sitio que quieras. Si cambias tu usuario de GitHub, actualiza también los enlaces de los botones que apunten a tu perfil.
 - Usa un icono incluido (`github`, `web`, `linkedin`, `folder`, `pulse` o `terminal`), o guarda un SVG autónomo en `assets/dock/icons/` y pega su ruta en `icon`. El color del botón acepta `neutral`, un rol del tema como `color1` o un hexadecimal. Tu SVG conserva sus propios colores.
