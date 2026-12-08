@@ -3,7 +3,7 @@ name: Update Bruno.OS theme
 on:
   push:
     branches:
-      - main
+      - master
     paths:
       - "config.json"
   workflow_dispatch:
